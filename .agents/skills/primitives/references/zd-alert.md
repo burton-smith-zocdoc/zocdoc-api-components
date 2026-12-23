@@ -37,7 +37,7 @@ Displays contextual feedback messages, with a variant per severity.
 | `dismissible` | `dismissible` | `boolean` | `false` | Shows the close button. | `CoreAlert` |
 | `heading` | `heading` | `string` | — | The heading of the alert. | `CoreAlert` |
 | `open` | `open` | `unknown` | — | Indicates whether or not the component is open. Can be used in lieu of show/hide methods. | `CharmDismissibleElement` |
-| `politeness` | `politeness` | `"off" \| "polite" \| "assertive"` | — | Controls how the alert is announced to assistive technology. `polite` renders `role="status"`, `assertive` renders `role="alert"`, and `off` renders neither. | `CoreAlert` |
+| `politeness` | `politeness` | `"assertive" \| "off" \| "polite"` | — | Controls how the alert is announced to assistive technology. `polite` renders `role="status"`, `assertive` renders `role="alert"`, and `off` renders neither. | `CoreAlert` |
 
 ### Events
 

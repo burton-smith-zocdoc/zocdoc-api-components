@@ -34,7 +34,7 @@ gives the results to its own `zd-provider-results`.
 | `page-size` | `pageSize` | `number` | — | Results per page. The API defaults to 10 when unset. |
 | `specialty-id` | `specialtyId` | `string` | — | The specialty to search within, and the field that makes a search possible at all. `GET /v1/provider_locations` requires a `specialty_id` and rejects a request without one with a 400 — see {@link validate}. |
 | `supplied` | `supplied` | `boolean` | `false` | Requests searches from the host page instead of running them. A submit or page change emits `provider-search-request`, and nothing here calls the API, including the option lists. |
-| `visit-type` | `visitType` | `'in_person' \| 'all' \| 'video_visit' \| undefined` | — | Which visit formats to include. Left unset the **API defaults to `in_person`**, so video visits are absent from results until this is set to `all` or `video_visit`. The default is the API's rather than ours so that the component reports what the endpoint does. |
+| `visit-type` | `visitType` | `'all' \| 'in_person' \| 'video_visit' \| undefined` | — | Which visit formats to include. Left unset the **API defaults to `in_person`**, so video visits are absent from results until this is set to `all` or `video_visit`. The default is the API's rather than ours so that the component reports what the endpoint does. |
 | `zip-code` | `zipCode` | `string` | `''` | The ZIP code to search. Required by the API — there is no search-everywhere mode. |
 | — | `insurancePlans` | `InsurancePlan[]` | — | The insurance plan options, when the host page has them. Skips that lookup. Unset again, it's fetched. |
 | — | `specialties` | `Specialty[]` | — | The specialty options, when the host page has them. Skips that lookup. Unset again, it's fetched. |
@@ -76,7 +76,7 @@ gives the results to its own `zd-provider-results`.
 
 | Attribute | Property | Type | Default | Description | From |
 | --- | --- | --- | --- | --- | --- |
-| `dir` | `dir` | `"" \| "ltr" \| "rtl" \| "auto"` | — | The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. Mirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when unset) and does no layout or style work, and writing reflects back to the attribute. Use resolvedDir for the effective `'ltr' \| 'rtl'` direction, including inherited directionality. | `CharmElement` |
+| `dir` | `dir` | `"" \| "auto" \| "ltr" \| "rtl"` | — | The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. Mirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when unset) and does no layout or style work, and writing reflects back to the attribute. Use resolvedDir for the effective `'ltr' \| 'rtl'` direction, including inherited directionality. | `CharmElement` |
 
 ### Events
 

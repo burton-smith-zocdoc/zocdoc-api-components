@@ -30,7 +30,7 @@ in the code below rather than aspirational:
 | — | `insurancePlanId` | `string` | — | The insurance plan the patient chose while searching, sent as `patient.insurance.insurance_plan_id`. The form does not offer a plan picker of its own: the plan was already chosen to filter the search, and asking again here invites a second answer that disagrees with the first. Setting it shows the insurance group, so the patient can add a member ID. Insurance details are PHI, so like `values` this is `attribute: false`. |
 | — | `notes` | `string` | `''` | Free-text notes for the practice, capped at {@link NOTES_MAX_LENGTH}. Optional, and omitted from the event entirely when empty rather than sent as `''`. Patient-authored, so it is PHI as much as the demographics are, and `attribute: false` for the same reason. |
 | — | `requiredFields` | `readonly string[]` | — | The provider location's `booking_requirements.required_fields`, passed through as the API returns them. A location that lists the plan or member ID path rejects a booking without it, so the form requires those fields rather than letting the patient reach a `400` at the last step. Paths the form does not recognise are ignored, since it cannot collect them. |
-| — | `values` | `Record<string, string>` | — | The collected values, keyed by API field name. Public so a host page can prefill from an account it already has, and so tests can set ten fields without ten interactions. `attribute: false` is the PHI guard, not a convenience: an observed attribute would let a patient's name be written into the DOM as markup, and a reflected one would put it there on every keystroke. |
+| — | `values` | `Record<string, string>` | `{}` | The collected values, keyed by API field name. Public so a host page can prefill from an account it already has, and so tests can set ten fields without ten interactions. `attribute: false` is the PHI guard, not a convenience: an observed attribute would let a patient's name be written into the DOM as markup, and a reflected one would put it there on every keystroke. |
 
 ## Events
 
@@ -74,7 +74,7 @@ in the code below rather than aspirational:
 
 | Attribute | Property | Type | Default | Description | From |
 | --- | --- | --- | --- | --- | --- |
-| `dir` | `dir` | `"" \| "ltr" \| "rtl" \| "auto"` | — | The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. Mirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when unset) and does no layout or style work, and writing reflects back to the attribute. Use resolvedDir for the effective `'ltr' \| 'rtl'` direction, including inherited directionality. | `CharmElement` |
+| `dir` | `dir` | `"" \| "auto" \| "ltr" \| "rtl"` | — | The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. Mirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when unset) and does no layout or style work, and writing reflects back to the attribute. Use resolvedDir for the effective `'ltr' \| 'rtl'` direction, including inherited directionality. | `CharmElement` |
 
 ### Events
 

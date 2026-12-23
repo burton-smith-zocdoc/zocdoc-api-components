@@ -14,7 +14,7 @@
           "tagName": "zd-appointment",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -23,7 +23,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -53,7 +53,7 @@
                 "text": "AppointmentDetails"
               },
               "parsedType": {
-                "text": "{ start_time: string; provider_location_id: string; visit_reason_id: string; visit_type?: 'in_person' | 'zocdoc_video_service' | 'third_party_video_service' | undefined; patient_type?: 'new' | 'existing' | undefined; created_time_utc?: string | undefined; last_modified_time_utc?: string | undefined; practice_id?: string | undefined; cancellation_reason?: null | string | undefined; source?: string | null | undefined; appointment_id: string; appointment_status: 'pending_booking' | 'confirmed' | 'booking_failed' | 'cancelled' | 'no_show' | 'pending_reschedule' | 'rescheduled' | 'reschedule_failed'; is_provider_resource: boolean; confirmation_type: 'auto' | 'manual' | 'pending_evaluation'; developer_patient_id?: string | null | undefined; location_phone_number?: string | undefined; location_phone_extension?: string | null | undefined; waiting_room_path?: string | null | undefined; notes?: string | null | undefined } | undefined"
+                "text": "{ start_time: string; provider_location_id: string; visit_reason_id: string; visit_type?: 'in_person' | 'third_party_video_service' | 'zocdoc_video_service' | undefined; patient_type?: 'existing' | 'new' | undefined; created_time_utc?: string | undefined; last_modified_time_utc?: string | undefined; practice_id?: string | undefined; cancellation_reason?: null | string | undefined; source?: null | string | undefined; appointment_id: string; appointment_status: 'booking_failed' | 'cancelled' | 'confirmed' | 'no_show' | 'pending_booking' | 'pending_reschedule' | 'reschedule_failed' | 'rescheduled'; is_provider_resource: boolean; confirmation_type: 'auto' | 'manual' | 'pending_evaluation'; developer_patient_id?: null | string | undefined; location_phone_number?: string | undefined; location_phone_extension?: null | string | undefined; waiting_room_path?: null | string | undefined; notes?: null | string | undefined } | undefined"
               }
             },
             {
@@ -74,7 +74,7 @@
               "default": "'appointment'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -156,6 +156,7 @@
               "name": "current",
               "description": "The appointment on show: the host page's in supplied mode, otherwise the looked-up one.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "AppointmentDetails | undefined"
               }
@@ -165,6 +166,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -175,18 +177,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdAppointmentEventMap>"
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -237,7 +231,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -278,7 +272,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -400,7 +394,7 @@
                 "text": "ProviderLocation"
               },
               "parsedType": {
-                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'not_accepted' | 'insurance_not_specified' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: string | null | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
+                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'insurance_not_specified' | 'not_accepted' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: null | string | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
               }
             },
             {
@@ -644,7 +638,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -755,6 +749,7 @@
               "name": "supplied",
               "description": "Supplied mode. True as soon as `appointment` is set, before the update that latches it, so a\n`cancel()` in the same task as the assignment can't reach the API.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -764,6 +759,7 @@
               "name": "suppliedTimeslots",
               "description": "The host page's reschedule times, unless they are for another appointment.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "readonly AvailabilitySlot[] | undefined"
               }
@@ -781,6 +777,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -1004,7 +1003,7 @@
           "tagName": "zd-availability-grid",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -1013,7 +1012,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1044,7 +1043,7 @@
               "default": "'availability-grid'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -1055,6 +1054,7 @@
               "name": "dayCounts",
               "description": "How many slots each day of the window has, keyed by day.\n\nEvery day in the window gets an entry, including the ones with nothing — a grid whose cells\ncame from the data would change shape with it, and a fortnight has fourteen days whether or\nnot the practice is open on them.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "Map<string, number>"
               }
@@ -1076,6 +1076,7 @@
               "description": "The day cells use native buttons because a fourteen-cell grid on each of ten cards is a\nhundred and forty custom elements per page, and the cells are blocks of text, not buttons\nwith variants.",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -1086,18 +1087,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdAvailabilityGridEventMap>"
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -1158,7 +1151,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1237,7 +1230,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1376,7 +1369,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -1445,6 +1438,7 @@
               "name": "slots",
               "description": "What the cells count: whatever a parent supplied, or whatever this component fetched.",
               "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "readonly AvailabilitySlot[]"
               }
@@ -1483,6 +1477,7 @@
               "name": "windowEnd",
               "description": "The window's last day, inclusive — so a fourteen-day window ends thirteen days along.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string"
               }
@@ -1492,6 +1487,7 @@
               "name": "windowStart",
               "description": "The window's first day, falling back to today for an unset or unparseable `start-date`.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string"
               }
@@ -1510,6 +1506,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -1718,7 +1717,7 @@
           "tagName": "zd-availability-picker",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -1727,7 +1726,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1758,7 +1757,7 @@
               "default": "'availability-picker'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -1769,6 +1768,7 @@
               "name": "dayGroups",
               "description": "The window's days as the stacked layout shows them: one group per day that has times, and one\ngroup per unbroken run of days that has none.\n\nBuilt from the window rather than from the data, so a closed day is still a line on the page.\nRuns are collapsed because four consecutive lines each saying the practice is shut is four\ntimes the reading for the same fact — production writes it as one span, and so does this.\n\nSlots outside the window are dropped: a `start-date` can move under a batch that was fetched\nfor a different range, and days that are not on show have nowhere to be counted.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "DayGroup[]"
               }
@@ -1778,6 +1778,7 @@
               "name": "dayKeys",
               "description": "The distinct days that have slots, in the order the API returned them.",
               "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "string[]"
               }
@@ -1799,6 +1800,7 @@
               "description": "`ZdButton` is listed even though `requestStateDependencies` already carries it, for the\nretry control. The day and time buttons are this component's own requirement, and\nleaning on the error state's dependency list to supply them would break silently if\nthat list ever changed. Registration is idempotent, so the repeat costs nothing.\n\n`ZdButtonGroup` wraps the buttons with its own border when `split`, so the child buttons do\nnot need to be listed separately — they register via `ZdButtonGroup.dependencies`.",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -1809,10 +1811,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -1824,14 +1826,6 @@
               "attribute": "disable-handoff",
               "type": {
                 "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdAvailabilityPickerEventMap>"
               }
             },
             {
@@ -1872,7 +1866,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1880,6 +1874,7 @@
               "name": "handingOff",
               "description": "Whether a slot tap goes to Zocdoc: data from markup, and the page hasn't opted out.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -1922,7 +1917,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -1931,7 +1926,7 @@
               "description": "The properties a page can supply as JSON blocks, and their shapes (see `utilities/hydrate.ts`).",
               "privacy": "public",
               "static": true,
-              "default": "{\n    timeslots: 'array',\n    provider: 'object',\n  }",
+              "default": "{ timeslots: 'array', provider: 'object' }",
               "type": {
                 "text": "Readonly<Record<string, HydrationShape>>"
               }
@@ -2023,7 +2018,7 @@
                 "text": "ProviderLocation"
               },
               "parsedType": {
-                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'not_accepted' | 'insurance_not_specified' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: string | null | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
+                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'insurance_not_specified' | 'not_accepted' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: null | string | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
               }
             },
             {
@@ -2155,7 +2150,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -2245,6 +2240,7 @@
               "name": "slots",
               "description": "The slots on show: the host page's when it supplied them, otherwise the last fetch.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "readonly AvailabilitySlot[]"
               }
@@ -2283,6 +2279,7 @@
               "name": "windowStart",
               "description": "The window's first day, falling back to today for an unset or unparseable `start-date`.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string"
               }
@@ -2301,6 +2298,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -2522,7 +2522,7 @@
           "tagName": "zd-availability-window",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -2531,7 +2531,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2542,7 +2542,7 @@
               "default": "'availability-window'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -2564,6 +2564,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -2574,18 +2575,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdAvailabilityWindowEventMap>"
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -2618,7 +2611,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2648,7 +2641,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2657,7 +2650,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -2705,6 +2698,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -2800,7 +2796,7 @@
           "tagName": "zd-booking-confirmation",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -2809,7 +2805,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2830,7 +2826,7 @@
               "default": "'booking-confirmation'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -2841,6 +2837,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -2851,10 +2848,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -2877,7 +2874,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2907,7 +2904,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -2966,7 +2963,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -3018,6 +3015,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -3154,7 +3154,7 @@
           "tagName": "zd-booking",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -3163,7 +3163,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -3225,7 +3225,7 @@
               "default": "'booking'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -3243,7 +3243,7 @@
                     "text": "Patient"
                   },
                   "parsedType": {
-                    "text": "{ first_name: string; last_name: string; date_of_birth: string; sex_at_birth: 'male' | 'female'; phone_number: string; email_address: string; patient_address: { address1: string; address2?: string | undefined; city: string; state: string; zip_code: string }; patient_id?: string | undefined; developer_patient_id?: string | undefined; insurance?: { insurance_plan_id?: string | undefined; insurance_group_number?: string | undefined; insurance_member_id?: string | undefined; is_self_pay?: boolean | undefined } | undefined; gender?: Gender[] | undefined }"
+                    "text": "{ first_name: string; last_name: string; date_of_birth: string; sex_at_birth: 'female' | 'male'; phone_number: string; email_address: string; patient_address: { address1: string; address2?: string | undefined; city: string; state: string; zip_code: string }; patient_id?: string | undefined; developer_patient_id?: string | undefined; insurance?: { insurance_plan_id?: string | undefined; insurance_group_number?: string | undefined; insurance_member_id?: string | undefined; is_self_pay?: boolean | undefined } | undefined; gender?: Gender[] | undefined }"
                   }
                 },
                 {
@@ -3306,6 +3306,7 @@
               "description": "The five children plus the primitives this component renders itself. Every one has to be\nlisted: a `scoped-*` tag is rewritten to the scope's prefix whether or not the class\nbehind it was ever registered, so a missing entry here is an inert element rather than an\nerror (PBZD-001).\n\nThe dialog is listed unconditionally even though only `modal` mode renders one: dependencies\nare read once, off the class, long before any instance knows which mode it is in.",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -3316,10 +3317,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -3327,16 +3328,9 @@
               "name": "effectiveVisitReasonId",
               "description": "The visit reason availability and booking are actually performed with.\n\n`zd-provider-search` treats the visit reason as optional and its \"Any reason\" option\nleaves it undefined, but `GET /v1/availability` and `POST /v1/appointments` both require\none. The search endpoint fills one in from the specialty and echoes it back in\n`search_parameters`, so that is the first fallback; the chosen provider's own default is\nthe second, for a flow whose results did not come from this component's own search. Either\nbeats stranding the patient on a picker that will not fetch.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdBookingEventMap>"
               }
             },
             {
@@ -3359,7 +3353,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -3426,7 +3420,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -3530,6 +3524,7 @@
               "name": "providerName",
               "description": "The chosen provider's name, which is all the confirmation needs of them.\n\n`providerHeading` rather than `providerDisplayName`, so the confirmation names them exactly as\nthe card the patient pressed did — credential included. Formatted the other way, a flow whose\nlist said \"Avery Sandoval, MD\" confirms an appointment with \"Avery Sandoval\", and a patient\nreading carefully has to work out whether those are the same person.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string | undefined"
               }
@@ -3685,7 +3680,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -3736,6 +3731,7 @@
               "name": "step",
               "description": "Which step the current data puts the patient on. Reading the furthest-satisfied\nprecondition rather than tracking a cursor is what makes the two impossible to desync.",
               "privacy": "public",
+              "readonly": true,
               "type": {
                 "text": "BookingStep"
               },
@@ -3779,6 +3775,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -4033,7 +4032,7 @@
           "tagName": "zd-patient-form",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -4042,7 +4041,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4053,7 +4052,7 @@
               "default": "'patient-form'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -4075,6 +4074,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -4085,18 +4085,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdPatientFormEventMap>"
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -4104,6 +4096,7 @@
               "name": "fieldErrors",
               "description": "The current validation failures. Cleared and rebuilt on each `submit()`, so a field the\npatient has since fixed stops showing an error the next time they try.",
               "privacy": "private",
+              "default": "{}",
               "internal": true,
               "type": {
                 "text": "PatientFormErrors"
@@ -4166,7 +4159,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4215,7 +4208,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4251,6 +4244,7 @@
               "name": "missingPlan",
               "description": "The location requires a plan and none was chosen. The form cannot fix this itself — it has\nno plan picker — so it says so instead of letting the booking fail on a `400`.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -4320,6 +4314,7 @@
               "name": "requiresMemberId",
               "description": "Whether the provider location rejects a booking without a member ID.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -4330,7 +4325,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -4365,6 +4360,7 @@
               "name": "showsInsurance",
               "description": "The insurance group is shown when there is a plan to attach a member ID to, or one is owed.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -4437,6 +4433,7 @@
               "name": "values",
               "description": "The collected values, keyed by API field name. Public so a host page can prefill from\nan account it already has, and so tests can set ten fields without ten interactions.\n\n`attribute: false` is the PHI guard, not a convenience: an observed attribute would let\na patient's name be written into the DOM as markup, and a reflected one would put it\nthere on every keystroke.",
               "privacy": "public",
+              "default": "{}",
               "type": {
                 "text": "Record<string, string>"
               }
@@ -4455,6 +4452,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -4594,7 +4594,7 @@
           "tagName": "zd-provider-card",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -4603,7 +4603,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4614,7 +4614,7 @@
               "default": "'provider-card'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -4625,6 +4625,7 @@
               "name": "bookHref",
               "description": "Where \"Book now\" goes, or `undefined` when it shouldn't render.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "string | undefined"
               }
@@ -4634,6 +4635,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -4644,10 +4646,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -4659,14 +4661,6 @@
               "attribute": "disable-handoff",
               "type": {
                 "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdProviderCardEventMap>"
               }
             },
             {
@@ -4689,7 +4683,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4697,6 +4691,7 @@
               "name": "handingOff",
               "description": "Whether \"Book now\" can show: data from markup or a hydrated parent, and not opted out.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -4813,7 +4808,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -4868,7 +4863,7 @@
                 "text": "ProviderLocation"
               },
               "parsedType": {
-                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'not_accepted' | 'insurance_not_specified' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: string | null | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
+                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'insurance_not_specified' | 'not_accepted' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: null | string | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
               }
             },
             {
@@ -4942,7 +4937,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -4964,6 +4959,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -5147,7 +5145,7 @@
           "tagName": "zd-provider-profile",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -5156,7 +5154,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5167,7 +5165,7 @@
               "default": "'provider-profile'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -5178,6 +5176,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -5188,10 +5187,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -5214,7 +5213,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5274,7 +5273,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5307,7 +5306,7 @@
                 "text": "ProviderLocation"
               },
               "parsedType": {
-                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'not_accepted' | 'insurance_not_specified' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: string | null | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
+                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'insurance_not_specified' | 'not_accepted' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: null | string | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
               }
             },
             {
@@ -5442,7 +5441,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -5453,6 +5452,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -5632,7 +5634,7 @@
           "tagName": "zd-provider-results",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -5641,7 +5643,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5691,7 +5693,7 @@
               "default": "'provider-results'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -5732,6 +5734,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -5742,10 +5745,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -5757,14 +5760,6 @@
               "attribute": "disable-handoff",
               "type": {
                 "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdProviderResultsEventMap>"
               }
             },
             {
@@ -5787,7 +5782,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5814,6 +5809,7 @@
               "name": "handingOff",
               "description": "Whether taps go to Zocdoc: data from markup, and the page hasn't opted out.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -5894,7 +5890,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -5903,7 +5899,7 @@
               "description": "The properties a page can supply as JSON blocks, and their shapes (see `utilities/hydrate.ts`).",
               "privacy": "public",
               "static": true,
-              "default": "{\n    providers: 'array',\n    availability: 'array',\n    annotations: 'object',\n  }",
+              "default": "{ providers: 'array', availability: 'array', annotations: 'object' }",
               "type": {
                 "text": "Readonly<Record<string, HydrationShape>>"
               }
@@ -5944,6 +5940,7 @@
               "name": "lastPage",
               "description": "The last page's zero-index, or `undefined` when there is nothing to derive it from.\n\nWritten as `!(pageSize > 0)` rather than `pageSize <= 0` so that a `NaN` — which is what\n`page-size=\"ten\"` parses to — is caught as well. It would otherwise pass the guard and make\nevery page count `NaN`.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "number | undefined"
               }
@@ -5965,6 +5962,7 @@
               "name": "navigable",
               "description": "Whether the pager and window control show: always, unless handing off to a page that won't answer them.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "boolean"
               }
@@ -6033,6 +6031,7 @@
               "name": "providerList",
               "description": "`providers`, with unset read as none.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "ProviderLocation[]"
               }
@@ -6201,7 +6200,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -6287,6 +6286,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -6572,7 +6574,7 @@
           "tagName": "zd-provider-search",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -6581,7 +6583,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -6592,7 +6594,7 @@
               "default": "'provider-search'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -6603,6 +6605,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -6613,18 +6616,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdProviderSearchEventMap>"
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -6659,6 +6654,7 @@
               "name": "fieldErrors",
               "description": "Per-field validation messages, cleared field by field as they are corrected.",
               "privacy": "private",
+              "default": "{}",
               "internal": true,
               "type": {
                 "text": "Partial<Record<ValidatedField, string>>"
@@ -6703,7 +6699,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -6752,7 +6748,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -6761,7 +6757,7 @@
               "description": "The properties a page can supply as JSON blocks, and their shapes (see `utilities/hydrate.ts`).",
               "privacy": "public",
               "static": true,
-              "default": "{\n    specialties: 'array',\n    insurancePlans: 'array',\n  }",
+              "default": "{ specialties: 'array', insurancePlans: 'array' }",
               "type": {
                 "text": "Readonly<Record<string, HydrationShape>>"
               }
@@ -6781,6 +6777,7 @@
               "name": "insurancePlanOptions",
               "description": "The insurance plan options on show: the host page's when supplied, otherwise the fetched list.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "InsurancePlan[]"
               }
@@ -6918,7 +6915,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -6978,6 +6975,7 @@
               "name": "specialtyOptions",
               "description": "The specialty options on show: the host page's when supplied, otherwise the fetched list.",
               "privacy": "protected",
+              "readonly": true,
               "type": {
                 "text": "Specialty[]"
               }
@@ -7014,7 +7012,7 @@
                 "text": "VisitType"
               },
               "parsedType": {
-                "text": "'in_person' | 'all' | 'video_visit' | undefined"
+                "text": "'all' | 'in_person' | 'video_visit' | undefined"
               }
             },
             {
@@ -7033,6 +7031,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -7105,7 +7106,7 @@
                 "text": "VisitType"
               },
               "parsedType": {
-                "text": "'in_person' | 'all' | 'video_visit' | undefined"
+                "text": "'all' | 'in_person' | 'video_visit' | undefined"
               },
               "fieldName": "visitType"
             },
@@ -7237,7 +7238,7 @@
           "tagName": "zd-provider-summary",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -7246,7 +7247,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7257,7 +7258,7 @@
               "default": "'provider-summary'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -7268,6 +7269,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -7278,10 +7280,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -7304,7 +7306,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7345,7 +7347,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7378,7 +7380,7 @@
                 "text": "ProviderLocation"
               },
               "parsedType": {
-                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'not_accepted' | 'insurance_not_specified' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: string | null | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
+                "text": "{ provider_location_id: string; provider_location_type?: 'in_person_provider' | 'virtual_provider' | undefined; accepts_patient_insurance?: 'accepted' | 'insurance_not_specified' | 'not_accepted' | undefined; first_availability_date_in_provider_local_time?: null | string | undefined; provider: { provider_id: string; npi?: string | undefined; first_name?: string | undefined; last_name?: string | undefined; title?: string | undefined; full_name?: string | undefined; gender_identity?: string | undefined; specialties?: string[] | undefined; specialty_ids?: string[] | undefined; default_visit_reason_id?: string | undefined; visit_reason_ids?: string[] | undefined; statement?: string | undefined; provider_photo_url?: string | undefined; languages?: string[] | undefined; profile_url?: string | undefined; credentials?: { certifications?: string[] | undefined; education?: { institutions?: string[] | undefined } | undefined } | undefined }; location?: { address1?: string | undefined; address2?: string | undefined; city?: string | undefined; state?: string | undefined; zip_code?: string | undefined; latitude?: number | undefined; longitude?: number | undefined; location_name?: string | undefined; phone_number?: string | undefined; phone_extension?: null | string | undefined; time_zone?: string | undefined; distance_to_patient_mi?: number | undefined } | undefined; virtual_location?: null | { state?: string | undefined; location_name?: string | undefined; time_zone?: string | undefined } | undefined; practice?: { practice_id: string; practice_name: string } | undefined; booking_requirements?: { required_fields?: string[] | undefined; accepts_booking_requests_from?: BookingRequestSource[] | undefined } | undefined } | undefined"
               }
             },
             {
@@ -7417,7 +7419,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -7428,6 +7430,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",
@@ -7525,7 +7530,7 @@
           "tagName": "zd-sign-in",
           "superclass": {
             "name": "CharmElement",
-            "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+            "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
           },
           "members": [
             {
@@ -7534,7 +7539,7 @@
               "privacy": "private",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7567,7 +7572,7 @@
               "default": "'sign-in'",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "string"
@@ -7589,6 +7594,7 @@
               "name": "dependencies",
               "privacy": "public",
               "static": true,
+              "readonly": true,
               "type": {
                 "text": "(typeof CharmElement)[]"
               }
@@ -7599,10 +7605,10 @@
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\n{@link resolvedDir} for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
-                "text": "\"\" | \"ltr\" | \"rtl\" | \"auto\""
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
               }
             },
             {
@@ -7613,14 +7619,6 @@
               "default": "''",
               "type": {
                 "text": "string"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "emit",
-              "privacy": "protected",
-              "type": {
-                "text": "TypedEmit<ZdSignInEventMap>"
               }
             },
             {
@@ -7670,7 +7668,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7679,7 +7677,6 @@
               "description": "The real `signIn` navigates to Zocdoc and never resolves. If the patient comes Back, the\nbrowser can restore this page from its back/forward cache exactly as it was left: loading,\nwith the button disabled and no way out. Drop that attempt and show the form again.",
               "privacy": "private",
               "readonly": true,
-              "default": "(event: PageTransitionEvent): void => {\n    if (!event.persisted || this.signInState !== 'loading') return;\n\n    this.authToken++;\n    this.signInState = 'idle';\n  }",
               "type": {
                 "text": "(event: PageTransitionEvent) => void"
               }
@@ -7722,7 +7719,7 @@
               },
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               }
             },
             {
@@ -7782,7 +7779,7 @@
               "privacy": "protected",
               "inheritedFrom": {
                 "name": "CharmElement",
-                "module": "/Users/burton.smith/Projects/zocdoc-api-components/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
+                "module": "/Users/burton.smith/Projects/zocdoc-api-components/.claude/worktrees/upgrade-cem-generator/node_modules/.pnpm/@charm-ux+core@0.0.0-beta-20261012145959_@floating-ui+utils@0.2.12/node_modules/@charm-ux/core/dist/base/charm-element/charm-element.d.ts"
               },
               "type": {
                 "text": "any"
@@ -7803,6 +7800,9 @@
             {
               "name": "dir",
               "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.\n\nMirrors native `HTMLElement.dir`: reading returns the attribute's value (or `''` when\nunset) and does no layout or style work, and writing reflects back to the attribute. Use\nresolvedDir for the effective `'ltr' | 'rtl'` direction, including inherited directionality.",
+              "type": {
+                "text": "\"\" | \"auto\" | \"ltr\" | \"rtl\""
+              },
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement",

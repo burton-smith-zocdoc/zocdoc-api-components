@@ -12,7 +12,7 @@ A single radio button option within a group.
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `size` | `'small' \| 'default' \| undefined` | — | The control's density. `small` swaps in the theme's `radio.small.*` metrics along with the smaller form-control label size. |
+| `size` | `size` | `'default' \| 'small' \| undefined` | — | The control's density. `small` swaps in the theme's `radio.small.*` metrics along with the smaller form-control label size. |
 
 ## Inherited
 

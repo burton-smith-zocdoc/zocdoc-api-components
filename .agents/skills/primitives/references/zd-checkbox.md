@@ -12,7 +12,7 @@ A labelled checkbox for boolean and multi-select choices, with indeterminate sup
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `size` | `'small' \| 'default' \| undefined` | — | The control's density. `small` swaps in the theme's `checkbox.small.*` metrics along with the smaller form-control label size. |
+| `size` | `size` | `'default' \| 'small' \| undefined` | — | The control's density. `small` swaps in the theme's `checkbox.small.*` metrics along with the smaller form-control label size. |
 
 ## Inherited
 
