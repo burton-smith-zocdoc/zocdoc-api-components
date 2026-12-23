@@ -20,7 +20,7 @@ Letting a component fetch for itself is the simplest setup. Supply the data your
 - **You choose and order the providers.** Filter, rank or combine results with your own data, such as the providers your network prefers or a list you picked by hand, then hand the final list to `zd-provider-results`.
 - **You add your own context.** Use `annotations` to show why each provider fits or to label a paid placement. The component still renders the cards.
 - **You control when requests happen.** Answer request events such as `availability-request` and `page-change` with your own requests. You decide the batching, caching, retries and the endpoint they go to.
-- **In an MCP app.** The MCP server holds the token and calls the Zocdoc API in its tools. The UI it returns runs in a sandboxed frame and shouldn't fetch. Set the properties from the tool result, and turn each request event into a tool call. For example, `availability-request` asks for more times and `appointment-cancel-request` asks to cancel. The components don't know which host they're in.
+- **In an MCP app.** The MCP server holds the token and calls the Zocdoc API in its tools. The UI it returns runs in a sandboxed frame and shouldn't fetch. Set the properties from the tool result, and turn each request event into a tool call. For example, `availability-request` asks for more times and `appointment-cancel-request` asks to cancel. The components don't know which host they're in. See [MCP Apps](/zocdoc-api-components/guides/mcp-apps/) for the mappers and booking states.
 - **Display components need it.** `zd-provider-results`, `zd-provider-card`, `zd-provider-summary` and `zd-provider-profile` never fetch, so you always supply their data.
 
 ### Written into the HTML
@@ -160,7 +160,7 @@ A component whose data came from a JSON block is in **handoff mode**, because th
 
 - **A time in `zd-availability-picker`** is a link to the slot's `booking_url`. `booking_url` is often `null`, so when it is, the link goes to the provider's `profile_url` from the picker's `provider` instead. With neither, the time is a button that only emits the event.
 - **`zd-provider-card`** shows a "Book now" link to the provider's `profile_url`, unless the card has times of its own in its `availability` slot. Without a `profile_url` there's no link.
-- **`zd-provider-results`** shows "Book now" on every card, since its cards only show day counts. Tapping a day does the same as "Book now" for that card, and emits `book-select` rather than `day-select`.
+- **`zd-provider-results`** shows "Book now" on every card, since its cards only show day counts. Tapping a day opens a dialog of that day's times, and each time there links to Zocdoc the way a time in `zd-availability-picker` does.
 
 Each of these is a real link, so it can be opened in a new tab, and a screen reader hears that it opens Zocdoc. Tapping it emits the event first. Call `preventDefault()` on the event to keep the patient on the page.
 
@@ -178,7 +178,7 @@ Add `disable-handoff` to keep a component from linking to Zocdoc. Taps then only
 <zd-provider-results disable-handoff>…</zd-provider-results>
 ```
 
-Handoff depends only on where the data came from and `disable-handoff`, not on whether your page has a script. A page that sets its data by script and writes none as JSON blocks is not in handoff mode. There, `zd-provider-results` still shows "Book now" on every card, as a button that emits `provider-select` with the card's provider, and tapping a day emits `day-select`.
+Handoff depends only on where the data came from and `disable-handoff`, not on whether your page has a script. A page that sets its data by script and writes none as JSON blocks is not in handoff mode. There, `zd-provider-results` still shows "Book now" on every card, as a button that emits `provider-select` with the card's provider. Tapping a day still opens the times dialog, and a time there emits `slot-select`.
 
 ### Open questions
 

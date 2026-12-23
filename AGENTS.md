@@ -120,7 +120,8 @@ drifting from what it emits. See `components/events.ts`.
 | `zd-provider-search` | `provider-search-error` | `ErrorDetail` |
 | `zd-provider-results` | `provider-select` | `ProviderSelectDetail` — `{ provider: ProviderLocation }` |
 | `zd-provider-results` | `page-change` | `PageChangeDetail` — `{ page: number }` |
-| `zd-provider-results` | `day-select` | `ProviderDaySelectDetail` — `{ day: string, provider: ProviderLocation }` |
+| `zd-provider-results` | `day-select` | `ProviderDaySelectDetail` — `{ day: string, provider: ProviderLocation }`. Cancelable: keeps the times dialog closed |
+| `zd-provider-results` | `slot-select` | `ProviderSlotSelectDetail` — `{ startTime: string, providerLocationId: string, provider: ProviderLocation }`, from the times dialog |
 | `zd-provider-results` | `window-change` | `AvailabilityWindowDetail` — `{ startDate: string, endDate: string }` |
 | `zd-availability-grid` | `day-select` | `DaySelectDetail` — `{ day: string, providerLocationId?: string }` |
 | `zd-availability-grid` | `window-change` | `AvailabilityWindowDetail` |

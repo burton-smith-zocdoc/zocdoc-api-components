@@ -15,6 +15,10 @@ import type {
 } from '../../client/types.js';
 import { ZdAvailabilityGrid } from '../availability-grid/availability-grid.js';
 import {
+  ZdAvailabilityPicker,
+  type SlotSelectDetail,
+} from '../availability-picker/availability-picker.js';
+import {
   ZdAvailabilityWindow,
   type WindowShiftDetail,
 } from '../availability-window/availability-window.js';
@@ -31,13 +35,13 @@ import {
 } from '../../utilities/availability-window.js';
 import { formatCount } from '../../utilities/format.js';
 import { NO_PROVIDERS_MATCH } from '../../utilities/messages.js';
-import { handoffHref, navigateTo } from '../../utilities/handoff.js';
 import {
   afterDocumentParsed,
   hydrateFromMarkup,
   type HydrationShape,
 } from '../../utilities/hydrate.js';
-import { todayDayKey } from '../../utilities/provider-time.js';
+import { dayKey, todayDayKey } from '../../utilities/provider-time.js';
+import { providerHeading } from '../../utilities/provider-summary.js';
 import summaryStyles from '../../utilities/provider-summary.styles.js';
 import styles from './provider-results.styles.js';
 
@@ -70,6 +74,11 @@ export interface ProviderDaySelectDetail {
   provider: ProviderLocation;
 }
 
+/** A time chosen in the times dialog, with the provider it belongs to. */
+export interface ProviderSlotSelectDetail extends SlotSelectDetail {
+  provider: ProviderLocation;
+}
+
 /** The page the patient asked for. Zero-indexed, as the API counts pages. */
 export interface PageChangeDetail {
   page: number;
@@ -92,6 +101,7 @@ export interface ProviderAnnotation {
 export interface ZdProviderResultsEventMap {
   'provider-select': CustomEvent<ProviderSelectDetail>;
   'day-select': CustomEvent<ProviderDaySelectDetail>;
+  'slot-select': CustomEvent<ProviderSlotSelectDetail>;
   'page-change': CustomEvent<PageChangeDetail>;
   'window-change': CustomEvent<AvailabilityWindowDetail>;
   'book-select': CustomEvent<BookSelectDetail>;
@@ -108,10 +118,12 @@ export interface ZdProviderResultsEventMap {
  * wanted to (COMP-002). `window-change` works the same way.
  *
  * Supply `availability` and each card grows a `zd-availability-grid` of day counts, with one
- * shared window control above the list driving all of them.
+ * shared window control above the list driving all of them. Pressing a day opens a dialog listing
+ * that day's times, from the same batch.
  *
  * **Handoff.** A list hydrated from JSON blocks has nobody to answer its events, so every card
- * shows "Book now" to the provider's Zocdoc profile, and a day on a card does the same. Paging
+ * shows "Book now" to the provider's Zocdoc profile, and each time in the times dialog links to
+ * Zocdoc. Paging
  * and the window control are hidden, since nothing would fetch the page or window they ask for;
  * `interactive` shows them again for a page that will. `disable-handoff` turns handoff off.
  *
@@ -122,12 +134,16 @@ export interface ZdProviderResultsEventMap {
  *   the API. The owner of the search is expected to fetch that page and hand back new
  *   `providers`; nothing here changes until it does.
  * @event day-select - Emitted with `{ day, provider }` when a day is chosen on a card, forwarded
- *   from that card's grid with the provider attached. Not emitted in handoff mode, where the day
- *   emits `book-select` instead.
+ *   from that card's grid with the provider attached. Cancelable: `preventDefault()` keeps the
+ *   times dialog closed.
+ * @event slot-select - Emitted with `{ startTime, providerLocationId, provider }` when a time is
+ *   chosen in the times dialog. `startTime` is the API's own string, unmodified. Cancelable: in
+ *   handoff mode `preventDefault()` stops the time's link to Zocdoc, and in any mode it keeps the
+ *   dialog open.
  * @event window-change - Emitted with `{ startDate, endDate }` when the shared window moves. The
  *   owner of `availability` is expected to refetch that window; the dates on show move regardless.
- * @event book-select - Emitted with `{ provider }` in handoff mode, when "Book now" or a day on a
- *   card is chosen. Cancelable: `preventDefault()` keeps the patient on the page.
+ * @event book-select - Emitted with `{ provider }` in handoff mode, when "Book now" on a card is
+ *   chosen. Cancelable: `preventDefault()` keeps the patient on the page.
  * @csspart header - The count line and the window control together, present only with availability.
  * @csspart summary - The line counting what the search found.
  * @csspart window - The shared availability window control.
@@ -148,6 +164,8 @@ export interface ZdProviderResultsEventMap {
  * @csspart availability-days - The day list inside a card's grid.
  * @csspart availability-day - One day cell inside a card's grid.
  * @csspart availability-empty - A card's no-availability message.
+ * @csspart times-dialog - The dialog listing one day's times for one card.
+ * @csspart times - The `zd-availability-picker` inside it.
  * @csspart pager - The paging controls.
  * @csspart pager-previous - The button going back a page.
  * @csspart pager-next - The button going forward a page.
@@ -177,6 +195,7 @@ export class ZdProviderResults extends CharmElement {
       ZdButton,
       ZdAvailabilityGrid,
       ZdAvailabilityWindow,
+      ZdAvailabilityPicker,
       ZdProviderCard,
       ZdDialog,
       ZdProviderProfile,
@@ -324,6 +343,20 @@ export class ZdProviderResults extends CharmElement {
   @state()
   private profileProvider?: ProviderLocation;
 
+  @state()
+  private timesOpen = false;
+
+  /**
+   * The card, the day and that day's slots that the times dialog lists. Kept after closing, so the
+   * dialog doesn't empty while it animates out.
+   *
+   * The slots are filtered once, when the day is pressed, so every open hands the picker a new
+   * array alongside its new `start-date`. A picker whose window moves under unchanged supplied
+   * slots asks for more with `availability-request` and shows loading until it gets them.
+   */
+  @state()
+  private timesFor?: { location: ProviderLocation; day: string; slots: AvailabilitySlot[] };
+
   /**
    * The last page's zero-index, or `undefined` when there is nothing to derive it from.
    *
@@ -455,32 +488,65 @@ export class ZdProviderResults extends CharmElement {
         part="provider-availability"
         exportparts="days: availability-days, day: availability-day, empty: availability-empty"
         hide-window
-        ?opens-zocdoc=${this.handingOff && handoffHref(location.provider.profile_url, 'provider-results') !== undefined}
         provider-location-id=${location.provider_location_id}
         start-date=${resolveWindowStart(this.availabilityStart)}
         days=${this.availabilityDays}
         .timeslots=${this.timeslotsFor(location)}
         @day-select=${(event: CustomEvent<{ day: string }>) => {
-          // Restated with the provider attached: a bare day key is not actionable by a parent
-          // that has ten cards and no way to tell which one it came from.
           event.stopPropagation();
-          if (this.handingOff) this.bookFromDay(location);
-          else this.emit('day-select', { detail: { day: event.detail.day, provider: location } });
+          this.selectDay(location, event.detail.day);
         }}
       ></scoped-availability-grid>
     `;
   }
 
   /**
-   * A day tapped in handoff mode does what the card's "Book now" does: a day count with nothing
-   * behind it would read as broken.
+   * A day pressed on a card: `day-select` with the provider attached, then that day's times in a
+   * dialog unless a listener cancels it.
+   *
+   * Restated with the provider because a bare day key is not actionable by a parent that has ten
+   * cards and no way to tell which one it came from. In handoff mode the event is emitted too:
+   * the dialog is on this page, so nothing has left it yet, and the times inside are what link
+   * to Zocdoc.
    */
-  protected bookFromDay(location: ProviderLocation): void {
-    const href = handoffHref(location.provider.profile_url, 'provider-results');
-    if (!href) return;
+  protected selectDay(location: ProviderLocation, day: string): void {
+    const selected = this.emit('day-select', {
+      detail: { day, provider: location },
+      cancelable: true,
+    });
+    if (selected.defaultPrevented) return;
 
-    const selected = this.emit('book-select', { detail: { provider: location }, cancelable: true });
-    if (!selected.defaultPrevented) navigateTo(href);
+    const slots = this.timeslotsFor(location).filter((slot) => dayKey(slot.start_time) === day);
+    this.timesFor = { location, day, slots };
+    this.timesOpen = true;
+  }
+
+  /** Follows the dialog on `dialog-hide`, for the same reason as {@link closeProfileDialog}. */
+  protected closeTimesDialog(): void {
+    this.timesOpen = false;
+  }
+
+  /**
+   * A time chosen in the dialog, restated with the provider for the same reason as `day-select`.
+   *
+   * Re-emitted rather than left to pass through, and the inner event cancelled when the outer one
+   * is: in handoff mode the time is a link, and `preventDefault()` on this event is what has to
+   * keep the patient on the page. The dialog closes unless the event was cancelled.
+   */
+  protected handleSlotSelect(
+    event: CustomEvent<SlotSelectDetail>,
+    location: ProviderLocation
+  ): void {
+    event.stopPropagation();
+    const selected = this.emit('slot-select', {
+      detail: { ...event.detail, provider: location },
+      cancelable: true,
+    });
+    if (selected.defaultPrevented) {
+      event.preventDefault();
+      return;
+    }
+    this.timesOpen = false;
   }
 
   protected openProfileDialog(provider: ProviderLocation): void {
@@ -564,6 +630,7 @@ export class ZdProviderResults extends CharmElement {
       </div>
       ${this.navigable && (this.loading || this.providerList.length > 0) ? this.renderPager() : nothing}
       ${!this.loading && this.providerList.length > 0 ? this.renderProfileDialog() : nothing}
+      ${!this.loading && this.availability !== undefined ? this.renderTimesDialog() : nothing}
     `;
   }
 
@@ -627,6 +694,51 @@ export class ZdProviderResults extends CharmElement {
           this.profileProvider
             ? this
                 .html`<scoped-provider-profile .provider=${this.profileProvider} ?hide-photo=${this.hidePhotos}></scoped-provider-profile>`
+            : nothing
+        }
+      </scoped-dialog>
+    `;
+  }
+
+  /**
+   * One day's times for one card, in a stacked picker windowed to that single day.
+   *
+   * The heading names the provider and the dialog labels itself from it, so a screen reader opening
+   * it hears whose times these are; the picker's own day line says which day. The native modal
+   * moves focus into the dialog on open and back to the day on close (A11Y-003).
+   *
+   * The picker is supplied, so it never fetches: its slots are the ones the card counted, read
+   * from the same batch when the day was pressed. The patient-type control is hidden because nothing here would answer its
+   * `availability-request` — the batch belongs to whoever owns the search.
+   */
+  protected renderTimesDialog(): unknown {
+    const target = this.timesFor;
+
+    return this.html`
+      <scoped-dialog
+        part="times-dialog"
+        ?open=${this.timesOpen}
+        @dialog-hide=${() => this.closeTimesDialog()}
+      >
+        ${
+          target
+            ? this.html`
+              <span slot="heading">${providerHeading(target.location)}</span>
+              <scoped-availability-picker
+                part="times"
+                layout="stacked"
+                hide-patient-type
+                days="1"
+                start-date=${target.day}
+                provider-location-id=${target.location.provider_location_id}
+                .provider=${target.location}
+                .handoff=${this.handingOff}
+                .timeslots=${target.slots}
+                @slot-select=${(event: CustomEvent<SlotSelectDetail>) =>
+                  this.handleSlotSelect(event, target.location)}
+                @availability-request=${(event: Event) => event.stopPropagation()}
+              ></scoped-availability-picker>
+            `
             : nothing
         }
       </scoped-dialog>

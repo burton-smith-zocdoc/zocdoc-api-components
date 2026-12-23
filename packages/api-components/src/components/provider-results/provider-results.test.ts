@@ -124,6 +124,27 @@ async function settleGrids(element: Results): Promise<void> {
   await Promise.all(grids(element).map((grid) => settled(grid)));
 }
 
+/** The dialog listing one day's times. */
+function timesDialog(element: Results): HTMLElement | null {
+  return shadow(element).querySelector<HTMLElement>('[part="times-dialog"]');
+}
+
+/** The picker inside the times dialog. */
+function timesPicker(element: Results): (HTMLElement & { timeslots?: readonly unknown[] }) | null {
+  return shadow(element).querySelector('[part="times"]');
+}
+
+/** Presses a card's first open day and waits for the dialog and its picker to render. */
+async function pressDay(element: Results, card = 0): Promise<void> {
+  await settleGrids(element);
+  grids(element)
+    [card]!.shadowRoot!.querySelector<HTMLButtonElement>('[part="day"]:not([disabled])')!
+    .click();
+  await settled(element);
+  const picker = timesPicker(element);
+  if (picker) await settled(picker);
+}
+
 /** The count lines from one card's grid, which is what says whether it got the right slots. */
 function gridCounts(grid: Grid): string[] {
   const root = grid.shadowRoot;
@@ -591,6 +612,88 @@ describe('zd-provider-results', () => {
       expect(details).toHaveLength(1);
     });
 
+    describe('the times dialog', () => {
+      it('is closed until a day is pressed', async () => {
+        const element = await mountWithAvailability();
+
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(false);
+        expect(timesPicker(element)).toBeNull();
+      });
+
+      it('opens on a day with that day’s times for that provider', async () => {
+        const element = await mountWithAvailability();
+        await pressDay(element);
+
+        const picker = timesPicker(element)!;
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(true);
+        expect(picker.getAttribute('start-date')).toBe(dayFromToday(0));
+        expect(picker.getAttribute('provider-location-id')).toBe('pr_a|lo_a');
+        expect(picker.timeslots).toHaveLength(2);
+        expect(picker.shadowRoot!.querySelectorAll('[part="slot"]')).toHaveLength(2);
+      });
+
+      it('names the provider in the heading', async () => {
+        const element = await mountWithAvailability();
+        await pressDay(element);
+
+        expect(timesDialog(element)!.querySelector('[slot="heading"]')?.textContent).toBe(
+          'Dr. Ada Testerson'
+        );
+      });
+
+      it('asks the host for nothing, since the batch already answered', async () => {
+        const element = await mountWithAvailability();
+        const requests = vi.fn<(event: Event) => void>();
+        element.addEventListener('availability-request', requests);
+        await pressDay(element);
+
+        expect(requests).not.toHaveBeenCalled();
+        expect(timesPicker(element)!.shadowRoot!.querySelector('[part="slot"]')).not.toBeNull();
+      });
+
+      it('stays closed when day-select is cancelled', async () => {
+        const element = await mountWithAvailability();
+        element.addEventListener('day-select', (event) => event.preventDefault());
+        await pressDay(element);
+
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(false);
+      });
+
+      it('emits slot-select with the provider and closes on a time', async () => {
+        const element = await mountWithAvailability();
+        const events: CustomEvent[] = [];
+        element.addEventListener('slot-select', (event) => events.push(event as CustomEvent));
+        await pressDay(element);
+
+        const slot = timesPicker(element)!.shadowRoot!.querySelector<HTMLElement>('[part="slot"]')!;
+        slot.click();
+        await settled(element);
+
+        expect(events).toHaveLength(1);
+        expect(events[0]!.detail.startTime).toBe(batch()[0]!.timeslots![0]!.start_time);
+        expect(events[0]!.detail.providerLocationId).toBe('pr_a|lo_a');
+        expect(events[0]!.detail.provider).toBe(PROVIDERS[0]);
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(false);
+      });
+
+      it('reopens after the patient dismisses it', async () => {
+        const element = await mountWithAvailability();
+        await pressDay(element);
+        timesDialog(element)!.dispatchEvent(new CustomEvent('dialog-hide'));
+        await settled(element);
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(false);
+
+        await pressDay(element);
+        expect(timesDialog(element)?.hasAttribute('open')).toBe(true);
+      });
+
+      it('passes axe checks while open', async () => {
+        const element = await mountWithAvailability();
+        await pressDay(element);
+        await expectNoViolations(element);
+      });
+    });
+
     /* The count line and the window control share a row, and the count still announces itself. */
     it('keeps the count line beside the window control', async () => {
       const element = await mountWithAvailability();
@@ -901,40 +1004,63 @@ describe('zd-provider-results handoff', () => {
     }
   });
 
-  it('day cell tap in handoff mode navigates for that provider', async () => {
+  it('day cell tap in handoff mode opens the times dialog rather than leaving the page', async () => {
     const element = await hydrated();
-    const booked: CustomEvent[] = [];
-    const days = vi.fn<(event: Event) => void>();
-    element.addEventListener('book-select', (event) => booked.push(event as CustomEvent));
-    element.addEventListener('day-select', days);
+    const booked = vi.fn<(event: Event) => void>();
+    element.addEventListener('book-select', booked);
 
-    grids(element)[0]!.shadowRoot!.querySelector<HTMLButtonElement>('[part="day"]')!.click();
+    await pressDay(element);
 
-    expect(days).not.toHaveBeenCalled();
-    expect(booked).toHaveLength(1);
-    expect(booked[0]!.detail.provider.provider_location_id).toBe('pr_a|lo_a');
-    expect(navigate).toHaveBeenCalledOnce();
-    expect(navigate.mock.calls[0]![0]).toContain('test-provider-12345-pr_a?');
-    expect(new URL(navigate.mock.calls[0]![0]).searchParams.get('component')).toBe(
-      'provider-results'
-    );
-  });
-
-  it('tells screen readers a day opens Zocdoc in handoff mode only', async () => {
-    const hint = (element: Results) =>
-      grids(element)[0]!.shadowRoot!.querySelector('[part="day"]:not([disabled]) .visually-hidden');
-
-    expect(hint(await hydrated())?.textContent).toBe(', opens Zocdoc');
-    expect(hint(await hydrated('disable-handoff'))).toBeNull();
-  });
-
-  it('preventDefault on book-select stops a day cell navigating', async () => {
-    const element = await hydrated();
-    element.addEventListener('book-select', (event) => event.preventDefault());
-
-    grids(element)[0]!.shadowRoot!.querySelector<HTMLButtonElement>('[part="day"]')!.click();
-
+    expect(booked).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
+    expect(timesDialog(element)?.hasAttribute('open')).toBe(true);
+  });
+
+  it('does not tell screen readers a day opens Zocdoc, since it opens the dialog', async () => {
+    const element = await hydrated();
+    await settleGrids(element);
+
+    expect(
+      grids(element)[0]!.shadowRoot!.querySelector('[part="day"]:not([disabled]) .visually-hidden')
+    ).toBeNull();
+  });
+
+  it('links each time in the dialog to Zocdoc in handoff mode', async () => {
+    const element = await hydrated();
+    await pressDay(element);
+
+    const slot = timesPicker(element)!.shadowRoot!.querySelector('[part="slot"]');
+    expect(slot?.getAttribute('href')).toContain('test-provider-12345-pr_a?');
+    expect(slot?.textContent).toContain('opens Zocdoc');
+  });
+
+  it('leaves the times in the dialog as buttons with disable-handoff', async () => {
+    const element = await hydrated('disable-handoff');
+    await pressDay(element);
+
+    const slot = timesPicker(element)!.shadowRoot!.querySelector('[part="slot"]');
+    expect(slot).not.toBeNull();
+    expect(slot!.hasAttribute('href')).toBe(false);
+  });
+
+  it('preventDefault on slot-select stops a time in the dialog following its link', async () => {
+    const element = await hydrated();
+    element.addEventListener('slot-select', (event) => event.preventDefault());
+    await pressDay(element);
+
+    const slot = timesPicker(element)!.shadowRoot!.querySelector<HTMLElement>('[part="slot"]')!;
+    const link = slot.shadowRoot!.querySelector('a')!;
+    const click = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true });
+    link.dispatchEvent(click);
+
+    expect(click.defaultPrevented).toBe(true);
+    expect(timesDialog(element)?.hasAttribute('open')).toBe(true);
+  });
+
+  it('passes axe checks with the times dialog open in handoff mode', async () => {
+    const element = await hydrated();
+    await pressDay(element);
+    await expectNoViolations(element);
   });
 
   it('pager and window control hidden when hydrated, shown with interactive', async () => {
@@ -947,15 +1073,10 @@ describe('zd-provider-results handoff', () => {
     expect(shadow(shown).querySelector('zd-availability-window')).not.toBeNull();
   });
 
-  it('disable-handoff leaves the cards without links and days emitting day-select', async () => {
+  it('disable-handoff leaves the cards without links', async () => {
     const element = await hydrated('disable-handoff');
-    const days = vi.fn<(event: Event) => void>();
-    element.addEventListener('day-select', days);
 
     expect(bookLinks(element).map((link) => link?.hasAttribute('href'))).toEqual([false, false]);
-    grids(element)[0]!.shadowRoot!.querySelector<HTMLButtonElement>('[part="day"]')!.click();
-    expect(navigate).not.toHaveBeenCalled();
-    expect(days).toHaveBeenCalledOnce();
   });
 
   it('property-driven results show Book now as a button that emits provider-select', async () => {

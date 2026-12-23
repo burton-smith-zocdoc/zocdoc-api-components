@@ -1,0 +1,145 @@
+---
+title: MCP Apps
+description: Render the components inside a Zocdoc MCP Apps widget, from tool results instead of API calls
+---
+
+An MCP Apps widget is a page that an MCP server returns alongside a tool result. The chat host shows it in a sandboxed frame. The components can render inside one, but they can't fetch there. `@zocdoc/api-components/mcp` turns tool results into the properties they render.
+
+## Why the components don't fetch in a widget
+
+- **The host blocks origins the server doesn't allow.** A widget can only reach what the MCP server's resource metadata lists, and the Zocdoc API isn't on that list.
+- **The server holds the credential.** It exchanges the patient's token and calls the Zocdoc API inside its tools. No token reaches the widget, so `configureZocdoc` has nothing to give a `getToken`.
+- **The server owns booking.** `bookAppointment` runs a prepare → summary → confirm sequence with its own consent, insurance and address checks. A component calling `POST /v1/appointments` itself would be a second booking path that skips all of them.
+
+So every component in a widget runs in [supplied mode](/zocdoc-api-components/guides/markup-and-supplied-data/#supplied-data): a tool result becomes its properties, and each request event becomes a tool call.
+
+```
+tool result ──► /mcp mapper ──► component properties
+                                       │
+          tools/call ◄── widget ◄── request event
+```
+
+## The `/mcp` entry
+
+```javascript
+import {
+  fromSearchProviders,
+  fromAvailabilityResult,
+  bookingState,
+  prepareBookingArgs,
+  confirmBookingArgs,
+  bookingModelContext,
+} from '@zocdoc/api-components/mcp';
+```
+
+It calls no `fetch` and no `configureZocdoc`, and it imports no component, so it registers no custom elements. Import the components you render separately.
+
+The bridge to the host, the `postMessage` JSON-RPC that delivers tool results and sends `tools/call`, belongs to the widget, not this package.
+
+## Search results
+
+`fromSearchProviders` takes a `searchProviders` result. `fromAvailabilityResult` takes a `searchAppointments` or `getAppointmentAvailability` result, which carries each provider's identity beside its times. Both return what `zd-provider-results` takes.
+
+```javascript
+const results = document.querySelector('zd-provider-results');
+
+function onToolResult(structuredContent) {
+  const data = fromAvailabilityResult(structuredContent);
+  results.providers = data.providers;
+  results.availability = data.availability;
+  results.totalCount = data.totalCount;
+}
+```
+
+`fromSearchProviders` leaves `availability` undefined, because that result has no times. Ask an availability tool for them.
+
+What the mappers do:
+
+- **They drop entries with an unusable id.** Every component keys on `provider_location_id`, and the server's composite `pr_…|lo_…` id is checked against the server's own pattern.
+- **They pass `startTime` through unchanged.** It carries the provider's offset, the components show it on the provider's clock, and `bookAppointment` takes it back as-is. Never round-trip it through a `Date`.
+- **Unchecked times aren't treated as "no openings".** A `searchProviderByName` entry with `availabilityChecked: false` is dropped, not passed on as an empty list.
+- **They build only what the result says.** They map field by field, so a field the server adds later never reaches a component unreviewed.
+
+### What the tool results don't carry
+
+The server's results are thinner than the public API's. The components fall back to their own "not known" rendering for anything missing.
+
+| Missing                                                 | Effect                                                                                                                                |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Address parts                                           | The address is one preformatted line in `address1`. `city`, `state` and `zip_code` are never set.                                     |
+| Practice id                                             | `practice_id` is `''`. Only the practice name is shown.                                                                               |
+| `statement`, `languages`, `credentials`, `phone_number` | `zd-provider-profile` renders almost empty. Leave it out of a widget for now.                                                         |
+| `booking_requirements`                                  | Required fields aren't known up front. The server asks for them per attempt, through `needs_input`.                                   |
+| `rating`, `reviewCount`                                 | No wire field holds them, so they're dropped. Read them from the tool result and pass them through `annotations` or the card's slots. |
+
+## Booking
+
+Booking is two `bookAppointment` calls. Build the arguments with the helpers, and send them through your bridge.
+
+```javascript
+// A patient picked a time. This books nothing: it prepares the booking.
+bridge.callTool(
+  'bookAppointment',
+  prepareBookingArgs({
+    providerLocationId,
+    visitReasonId,
+    startTime: event.detail.startTime, // exactly as the tool result gave it
+    mcpSessionId,
+  })
+);
+
+// Only from the patient's own tap on the summary.
+bridge.callTool('bookAppointment', confirmBookingArgs(bookingId, mcpSessionId));
+```
+
+Insurance, address and acknowledgements aren't prepare arguments. The server asks for each one through `needs_input`, naming the exact field it wants.
+
+`bookingState(result)` reduces each result to one view.
+
+| Server outcome                    | View           | What to show                                                          |
+| --------------------------------- | -------------- | --------------------------------------------------------------------- |
+| `ready_to_book`                   | `confirm`      | The summary, and a confirm button the patient taps.                   |
+| `needs_input`                     | `ask`          | The fields in `issues` / `missingFields`.                             |
+| `pending`                         | `in_progress`  | "Still checking". **Not a confirmation.** See below.                  |
+| `booked`                          | `booked`       | `zd-booking-confirmation`, with `status` set to `confirmationStatus`. |
+| `slot_unavailable`, `cannot_book` | `choose_again` | Back to the results.                                                  |
+| `requires_zocdoc`                 | `handoff`      | A link to `completeOnZocdocUrl`.                                      |
+| `failed`                          | `failed`       | The booking wasn't made. Offer a retry only if `isRetryable`.         |
+| anything else                     | `unknown`      | Nothing that claims an outcome.                                       |
+
+Three rules are built in:
+
+- **Server `pending` isn't `pending_booking`.** Server `pending` means "submitted, no outcome yet", so the booking may not exist. The API's `pending_booking` means it exists and the practice hasn't accepted it. `pending` gets no `confirmationStatus` and no Zocdoc link, so a widget can't tell a patient they have an appointment they may not have. A Zocdoc link while pending would invite a second booking.
+- **Unknown is never failed.** A malformed result, an outcome this version doesn't know, or `booked` with no appointment id all become `unknown`. Calling one of these `failed` would invite a retry that could book twice.
+- **Handoff links are checked.** `completeOnZocdocUrl` passes only if it's https, on a Zocdoc host, and carries no credentials.
+
+`zd-booking` isn't used in a widget yet. It fetches and books by itself, so the widget renders the views other than `booked` in its own markup.
+
+## Telling the model
+
+Some hosts let the model read `structuredContent`, and a widget client's booking result includes the patient's profile there. Never pass a booking result to `ui/update-model-context` as it is. Pass `bookingModelContext(bookingState(result))`, which carries the outcome and ids only:
+
+```json
+{ "tool": "bookAppointment", "outcome": "booked", "bookingId": "bk_…", "appointmentId": "ap_…" }
+```
+
+Never log a tool result or an event's `detail` either. Both can carry patient values.
+
+## Examples
+
+The **API Components/MCP Apps** stories in Storybook run synthetic tool results through these mappers into real components:
+
+- a `searchProviders` page;
+- a `searchAppointments` page with times, where pressing a day opens that day's times;
+- one provider's times in the picker;
+- a `booked` confirmation;
+- a table of every booking outcome and the view, status, link and model context each one gets.
+
+The fixtures behind them are hand-built from the server's models with sandbox names and ids, not captured from a running server.
+
+## Open questions
+
+- **`booked` and practice acceptance.** If `booked` can mean the practice still has to accept, the booking result needs to say so. Until then, `bookingState` treats `booked` as confirmed.
+- **No published schema.** The server publishes no `outputSchema`, so the DTO types in `/mcp` are copied by hand from the server's models. Only a contract test would catch drift.
+- **`findCare`.** Its results-turn payload hasn't been mapped yet.
+- **Publishing.** `@zocdoc/api-components` is private and unpublished, so how a widget consumes it isn't settled.

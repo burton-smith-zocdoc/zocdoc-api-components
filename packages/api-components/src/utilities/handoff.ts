@@ -3,7 +3,7 @@ import { parseHttpsUrl } from './https-url.js';
 /** Identifies the components as the source of a visit, per Zocdoc's referrer standard (TS-019). */
 const REFERRER_TYPE = 'api_components';
 
-function isZocdocHost(hostname: string): boolean {
+export function isZocdocHost(hostname: string): boolean {
   return hostname === 'zocdoc.com' || hostname.endsWith('.zocdoc.com');
 }
 

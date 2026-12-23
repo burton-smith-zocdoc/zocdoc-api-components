@@ -21,6 +21,7 @@ export const sidebar = [
       { label: 'Composed vs Single Element', slug: 'guides/composed-vs-single' },
       { label: 'Framework Integration', slug: 'guides/frameworks' },
       { label: 'Markup and Supplied Data', slug: 'guides/markup-and-supplied-data' },
+      { label: 'MCP Apps', slug: 'guides/mcp-apps' },
       { label: 'Theming', slug: 'guides/theming' },
       { label: 'Testing', slug: 'guides/testing' },
     ],

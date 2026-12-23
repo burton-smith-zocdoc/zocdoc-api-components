@@ -10,10 +10,12 @@ request — this component never learns the search criteria, so it could not ref
 wanted to (COMP-002). `window-change` works the same way.
 
 Supply `availability` and each card grows a `zd-availability-grid` of day counts, with one
-shared window control above the list driving all of them.
+shared window control above the list driving all of them. Pressing a day opens a dialog listing
+that day's times, from the same batch.
 
 **Handoff.** A list hydrated from JSON blocks has nobody to answer its events, so every card
-shows "Book now" to the provider's Zocdoc profile, and a day on a card does the same. Paging
+shows "Book now" to the provider's Zocdoc profile, and each time in the times dialog links to
+Zocdoc. Paging
 and the window control are hidden, since nothing would fetch the page or window they ask for;
 `interactive` shows them again for a page that will. `disable-handoff` turns handoff off.
 
@@ -46,10 +48,11 @@ and the window control are hidden, since nothing would fetch the page or window 
 
 | Event | Type | Description |
 | --- | --- | --- |
-| `book-select` | `CustomEvent<BookSelectDetail>` | Emitted with `{ provider }` in handoff mode, when "Book now" or a day on a card is chosen. Cancelable: `preventDefault()` keeps the patient on the page. |
-| `day-select` | `CustomEvent<ProviderDaySelectDetail>` | Emitted with `{ day, provider }` when a day is chosen on a card, forwarded from that card's grid with the provider attached. Not emitted in handoff mode, where the day emits `book-select` instead. |
+| `book-select` | `CustomEvent<BookSelectDetail>` | Emitted with `{ provider }` in handoff mode, when "Book now" on a card is chosen. Cancelable: `preventDefault()` keeps the patient on the page. |
+| `day-select` | `CustomEvent<ProviderDaySelectDetail>` | Emitted with `{ day, provider }` when a day is chosen on a card, forwarded from that card's grid with the provider attached. Cancelable: `preventDefault()` keeps the times dialog closed. |
 | `page-change` | `CustomEvent<PageChangeDetail>` | Emitted with `{ page }` when the patient pages. Zero-indexed, matching the API. The owner of the search is expected to fetch that page and hand back new `providers`; nothing here changes until it does. |
 | `provider-select` | `CustomEvent<ProviderSelectDetail>` | Emitted with `{ provider }` when "Book now" is chosen on a card, outside handoff mode. |
+| `slot-select` | `CustomEvent<ProviderSlotSelectDetail>` | Emitted with `{ startTime, providerLocationId, provider }` when a time is chosen in the times dialog. `startTime` is the API's own string, unmodified. Cancelable: in handoff mode `preventDefault()` stops the time's link to Zocdoc, and in any mode it keeps the dialog open. |
 | `window-change` | `CustomEvent<AvailabilityWindowDetail>` | Emitted with `{ startDate, endDate }` when the shared window moves. The owner of `availability` is expected to refetch that window; the dates on show move regardless. |
 
 ## Methods
@@ -88,6 +91,8 @@ and the window control are hidden, since nothing would fetch the page or window 
 | `results` | The header and list together; `aria-busy` while `loading` is set. |
 | `skeleton` | One placeholder card while `loading` is set. |
 | `summary` | The line counting what the search found. |
+| `times` | The `zd-availability-picker` inside it. |
+| `times-dialog` | The dialog listing one day's times for one card. |
 | `window` | The shared availability window control. |
 | `window-next` | The control stepping the window forward. |
 | `window-previous` | The control stepping the window back. |

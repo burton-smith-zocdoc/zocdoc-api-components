@@ -53,6 +53,7 @@ type Picker = HTMLElement & {
   days: number;
   timeslots?: readonly AvailabilitySlot[];
   loading: boolean;
+  disableHandoff: boolean;
   load(): Promise<void>;
 };
 
@@ -956,6 +957,24 @@ describe('zd-availability-picker handoff', () => {
     expect(slotHref(element)?.href).toMatch(
       /^https:\/\/www\.zocdoc\.com\/doctor\/test-provider-12345\?/
     );
+  });
+
+  it('links supplied slots when a parent sets handoff, as for a hydrated picker', async () => {
+    const element = await mount<Picker & { handoff: boolean; provider?: unknown }>(
+      `<zd-availability-picker provider-location-id="${PROVIDER_LOCATION_ID}"></zd-availability-picker>`
+    );
+    element.provider = PROVIDER;
+    element.timeslots = slotsWith(null);
+    element.handoff = true;
+    await settled(element);
+
+    expect(slotHref(element)?.href).toMatch(
+      /^https:\/\/www\.zocdoc\.com\/doctor\/test-provider-12345\?/
+    );
+
+    element.disableHandoff = true;
+    await settled(element);
+    expect(slotHref(element)).toBeUndefined();
   });
 
   it('does nothing beyond the event without either', async () => {

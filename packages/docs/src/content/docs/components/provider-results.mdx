@@ -51,6 +51,14 @@ Pass provider data as JavaScript properties; HTML attributes cannot carry object
 
 The list never fetches, so set `loading` while the search or the next page is in flight and clear it when the new `providers` arrive. It shows one skeleton card per `page-size` slot instead of the "no providers" message, keeps the pager in place but disabled, and announces "Loading providers" once for the whole list.
 
+## Times for a Day
+
+With `availability` set, pressing a day on a card opens a dialog listing that day's times for that provider. The times come from the same `availability` you supplied, so the dialog fetches nothing and asks for nothing.
+
+- Pressing the day emits `day-select` with `{ day, provider }` first. Call `preventDefault()` to keep the dialog closed and show your own.
+- Choosing a time emits `slot-select` with `{ startTime, providerLocationId, provider }` and closes the dialog. `startTime` is the API's own string, so pass it to booking unchanged. Call `preventDefault()` to keep the dialog open.
+- In handoff mode each time links to its `booking_url`, or to the provider's `profile_url` when it has none. `preventDefault()` on `slot-select` stops the link.
+
 ## Zocdoc API
 
 Renders a page of `GET /v1/provider_locations` results. Paging follows the API's zero-based `page` and its `page_size` (default 10). See the [Zocdoc API overview](/zocdoc-api-components/guides/zocdoc-api/).
@@ -70,9 +78,9 @@ document.querySelector('zd-provider-results').annotations = {
 
 ## Markup and Handoff
 
-`providers`, `availability` and `annotations` can all be written into the HTML as JSON blocks, so a server-rendered page needs no script. A list hydrated this way is in handoff mode. Each card shows "Book now" linking to the provider's Zocdoc profile, tapping a day does the same, and `book-select` is emitted first, cancelable. The pager and the shared window control are hidden, since nobody would answer them. Add `interactive` to show them again, or `disable-handoff` to turn handoff off. In handoff mode, a day tap emits `book-select`, not `day-select`, and each day says it opens Zocdoc.
+`providers`, `availability` and `annotations` can all be written into the HTML as JSON blocks, so a server-rendered page needs no script. A list hydrated this way is in handoff mode. Each card shows "Book now" linking to the provider's Zocdoc profile, and `book-select` is emitted first, cancelable. Each time in the [times dialog](#times-for-a-day) links to Zocdoc too. The pager and the shared window control are hidden, since nobody would answer them. Add `interactive` to show them again, or `disable-handoff` to turn handoff off.
 
-Outside handoff mode, "Book now" is a button. It emits `provider-select` with the card's provider, and a day tap emits `day-select`. See [Markup and Supplied Data](/zocdoc-api-components/guides/markup-and-supplied-data/) for more.
+Outside handoff mode, "Book now" is a button. It emits `provider-select` with the card's provider. See [Markup and Supplied Data](/zocdoc-api-components/guides/markup-and-supplied-data/) for more.
 
 This list has no script. Each card's "Book now" links to the provider's Zocdoc profile:
 
@@ -119,6 +127,7 @@ This list has no script. Each card's "Book now" links to the provider's Zocdoc p
 - Results announced via `aria-live` region
 - "Book now" names its provider for screen readers, so a list of them can be told apart
 - Pagination controls labeled for screen readers
+- The times dialog is a modal labeled by the provider's name. Focus moves into it on open and back to the day on close
 
 ## API Reference
 

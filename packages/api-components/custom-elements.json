@@ -1857,8 +1857,18 @@
             {
               "kind": "field",
               "name": "handingOff",
-              "description": "Whether a slot tap goes to Zocdoc: data from markup, and the page hasn't opted out.",
+              "description": "Whether a slot tap goes to Zocdoc: data from markup or a handing-off parent, and not opted out.",
               "privacy": "protected",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handoff",
+              "description": "Puts the picker in handoff mode as if its slots had come from a JSON block. Set by\n`zd-provider-results` on the picker in its times dialog when the list itself is in handoff mode.",
+              "privacy": "public",
+              "default": "false",
               "type": {
                 "text": "boolean"
               }
@@ -5538,7 +5548,7 @@
           "kind": "class",
           "customElement": true,
           "name": "ZdProviderResults",
-          "description": "Renders a list of provider locations and emits the one the user picks.\nPurely presentational — it performs no network requests, and it works on its\nown with nothing above it (COMP-004).\n\n**Paging is reported, not performed.** `page-change` says which page the patient asked for\nand the component updates `page` to match, but fetching it belongs to whatever owns the\nrequest — this component never learns the search criteria, so it could not refetch if it\nwanted to (COMP-002). `window-change` works the same way.\n\nSupply `availability` and each card grows a `zd-availability-grid` of day counts, with one\nshared window control above the list driving all of them.\n\n**Handoff.** A list hydrated from JSON blocks has nobody to answer its events, so every card\nshows \"Book now\" to the provider's Zocdoc profile, and a day on a card does the same. Paging\nand the window control are hidden, since nothing would fetch the page or window they ask for;\n`interactive` shows them again for a page that will. `disable-handoff` turns handoff off.",
+          "description": "Renders a list of provider locations and emits the one the user picks.\nPurely presentational — it performs no network requests, and it works on its\nown with nothing above it (COMP-004).\n\n**Paging is reported, not performed.** `page-change` says which page the patient asked for\nand the component updates `page` to match, but fetching it belongs to whatever owns the\nrequest — this component never learns the search criteria, so it could not refetch if it\nwanted to (COMP-002). `window-change` works the same way.\n\nSupply `availability` and each card grows a `zd-availability-grid` of day counts, with one\nshared window control above the list driving all of them. Pressing a day opens a dialog listing\nthat day's times, from the same batch.\n\n**Handoff.** A list hydrated from JSON blocks has nobody to answer its events, so every card\nshows \"Book now\" to the provider's Zocdoc profile, and each time in the times dialog links to\nZocdoc. Paging\nand the window control are hidden, since nothing would fetch the page or window they ask for;\n`interactive` shows them again for a page that will. `disable-handoff` turns handoff off.",
           "tagName": "zd-provider-results",
           "superclass": {
             "name": "CharmElement",
@@ -5609,17 +5619,9 @@
             },
             {
               "kind": "method",
-              "name": "bookFromDay",
-              "description": "A day tapped in handoff mode does what the card's \"Book now\" does: a day count with nothing\nbehind it would read as broken.",
+              "name": "closeProfileDialog",
+              "description": "Follows the dialog rather than driving it, on `dialog-hide` — the event the dialog actually\nemits when it closes, and not `close`, which nothing dispatches.\n\nThe dialog dismisses itself on its own close button, Escape and the backdrop, so a flag left\ntrue after any of those no longer describes the dialog it drives: pressing the same provider's\nname again would set a flag that was already set, and the profile would never come back.",
               "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "location",
-                  "type": {
-                    "text": "ProviderLocation"
-                  }
-                }
-              ],
               "return": {
                 "type": {
                   "text": "void"
@@ -5628,8 +5630,8 @@
             },
             {
               "kind": "method",
-              "name": "closeProfileDialog",
-              "description": "Follows the dialog rather than driving it, on `dialog-hide` — the event the dialog actually\nemits when it closes, and not `close`, which nothing dispatches.\n\nThe dialog dismisses itself on its own close button, Escape and the backdrop, so a flag left\ntrue after any of those no longer describes the dialog it drives: pressing the same provider's\nname again would set a flag that was already set, and the profile would never come back.",
+              "name": "closeTimesDialog",
+              "description": "Follows the dialog on `dialog-hide`, for the same reason as {@link closeProfileDialog}.",
               "privacy": "protected",
               "return": {
                 "type": {
@@ -5737,6 +5739,31 @@
                   "name": "event",
                   "type": {
                     "text": "CustomEvent<BookSelectDetail>"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleSlotSelect",
+              "description": "A time chosen in the dialog, restated with the provider for the same reason as `day-select`.\n\nRe-emitted rather than left to pass through, and the inner event cancelled when the outer one\nis: in handoff mode the time is a link, and `preventDefault()` on this event is what has to\nkeep the patient on the page. The dialog closes unless the event was cancelled.",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent<SlotSelectDetail>"
+                  }
+                },
+                {
+                  "name": "location",
+                  "type": {
+                    "text": "ProviderLocation"
                   }
                 }
               ],
@@ -6088,6 +6115,17 @@
             },
             {
               "kind": "method",
+              "name": "renderTimesDialog",
+              "description": "One day's times for one card, in a stacked picker windowed to that single day.\n\nThe heading names the provider and the dialog labels itself from it, so a screen reader opening\nit hears whose times these are; the picker's own day line says which day. The native modal\nmoves focus into the dialog on open and back to the day on close (A11Y-003).\n\nThe picker is supplied, so it never fetches: its slots are the ones the card counted, read\nfrom the same batch when the day was pressed. The patient-type control is hidden because nothing here would answer its\n`availability-request` — the batch belongs to whoever owns the search.",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "renderWindow",
               "privacy": "protected",
               "parameters": [
@@ -6114,6 +6152,31 @@
               },
               "type": {
                 "text": "CharmScope"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "selectDay",
+              "description": "A day pressed on a card: `day-select` with the provider attached, then that day's times in a\ndialog unless a listener cancels it.\n\nRestated with the provider because a bare day key is not actionable by a parent that has ten\ncards and no way to tell which one it came from. In handoff mode the event is emitted too:\nthe dialog is on this page, so nothing has left it yet, and the times inside are what link\nto Zocdoc.",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "location",
+                  "type": {
+                    "text": "ProviderLocation"
+                  }
+                },
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -6146,6 +6209,16 @@
               }
             },
             {
+              "kind": "field",
+              "name": "timesFor",
+              "description": "The card, the day and that day's slots that the times dialog lists. Kept after closing, so the\ndialog doesn't empty while it animates out.\n\nThe slots are filtered once, when the day is pressed, so every open hands the picker a new\narray alongside its new `start-date`. A picker whose window moves under unchanged supplied\nslots asks for more with `availability-request` and shows loading until it gets them.",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "{ location: ProviderLocation; day: string; slots: AvailabilitySlot[] }"
+              }
+            },
+            {
               "kind": "method",
               "name": "timeslotsFor",
               "description": "One card's slots, or {@link NO_TIMESLOTS} when the batch did not answer for it.\n\nThe distinction matters: the grid treats an absent `timeslots` as permission to fetch for\nitself, so returning nothing here would turn one batched request into one per card.",
@@ -6162,6 +6235,16 @@
                 "type": {
                   "text": "readonly AvailabilitySlot[]"
                 }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "timesOpen",
+              "privacy": "private",
+              "default": "false",
+              "internal": true,
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -6275,14 +6358,14 @@
           "events": [
             {
               "name": "book-select",
-              "description": "Emitted with `{ provider }` in handoff mode, when \"Book now\" or a day on a\ncard is chosen. Cancelable: `preventDefault()` keeps the patient on the page.",
+              "description": "Emitted with `{ provider }` in handoff mode, when \"Book now\" on a card is\nchosen. Cancelable: `preventDefault()` keeps the patient on the page.",
               "type": {
                 "text": "CustomEvent<BookSelectDetail>"
               }
             },
             {
               "name": "day-select",
-              "description": "Emitted with `{ day, provider }` when a day is chosen on a card, forwarded\nfrom that card's grid with the provider attached. Not emitted in handoff mode, where the day\nemits `book-select` instead.",
+              "description": "Emitted with `{ day, provider }` when a day is chosen on a card, forwarded\nfrom that card's grid with the provider attached. Cancelable: `preventDefault()` keeps the\ntimes dialog closed.",
               "type": {
                 "text": "CustomEvent<ProviderDaySelectDetail>"
               }
@@ -6310,6 +6393,13 @@
               "inheritedFrom": {
                 "name": "CharmElement",
                 "module": "dist/base/charm-element/charm-element.js"
+              }
+            },
+            {
+              "name": "slot-select",
+              "description": "Emitted with `{ startTime, providerLocationId, provider }` when a time is\nchosen in the times dialog. `startTime` is the API's own string, unmodified. Cancelable: in\nhandoff mode `preventDefault()` stops the time's link to Zocdoc, and in any mode it keeps the\ndialog open.",
+              "type": {
+                "text": "CustomEvent<ProviderSlotSelectDetail>"
               }
             },
             {
@@ -6420,6 +6510,14 @@
             {
               "name": "summary",
               "description": "The line counting what the search found."
+            },
+            {
+              "name": "times",
+              "description": "The `zd-availability-picker` inside it."
+            },
+            {
+              "name": "times-dialog",
+              "description": "The dialog listing one day's times for one card."
             },
             {
               "name": "window",

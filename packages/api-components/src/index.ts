@@ -86,6 +86,7 @@ export {
   type PageChangeDetail,
   type ProviderAnnotation,
   type ProviderDaySelectDetail,
+  type ProviderSlotSelectDetail,
   type ProviderSelectDetail,
   type ZdProviderResultsEventMap,
 } from './components/provider-results/index.js';

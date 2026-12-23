@@ -44,7 +44,12 @@ function reactAriaFocusFix(): Plugin {
 }
 
 const config: StorybookConfig = {
-  stories: ['../packages/*/src/**/*.mdx', '../packages/*/src/**/*.stories.ts'],
+  // MDX only from the component packages: `packages/docs/src` holds the Astro site's pages, which
+  // import Starlight `.astro` components that Storybook's Vite can't parse.
+  stories: [
+    '../packages/{primitives,api-components}/src/**/*.mdx',
+    '../packages/*/src/**/*.stories.ts',
+  ],
   addons: [
     {
       name: '@storybook/addon-docs',

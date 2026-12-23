@@ -278,6 +278,13 @@ export class ZdAvailabilityPicker extends CharmElement {
   @property({ attribute: false })
   public provider?: ProviderLocation;
 
+  /**
+   * Puts the picker in handoff mode as if its slots had come from a JSON block. Set by
+   * `zd-provider-results` on the picker in its times dialog when the list itself is in handoff mode.
+   */
+  @property({ attribute: false })
+  public handoff = false;
+
   /** Stops a picker hydrated from markup from sending a slot tap to Zocdoc. */
   @property({ type: Boolean, attribute: 'disable-handoff' })
   public disableHandoff = false;
@@ -321,9 +328,9 @@ export class ZdAvailabilityPicker extends CharmElement {
     return afterDocumentParsed(this, () => super.scheduleUpdate());
   }
 
-  /** Whether a slot tap goes to Zocdoc: data from markup, and the page hasn't opted out. */
+  /** Whether a slot tap goes to Zocdoc: data from markup or a handing-off parent, and not opted out. */
   protected get handingOff(): boolean {
-    return this.hydrated && !this.disableHandoff;
+    return (this.hydrated || this.handoff) && !this.disableHandoff;
   }
 
   /**

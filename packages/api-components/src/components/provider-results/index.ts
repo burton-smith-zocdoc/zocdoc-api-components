@@ -8,6 +8,7 @@ export type {
   PageChangeDetail,
   ProviderAnnotation,
   ProviderDaySelectDetail,
+  ProviderSlotSelectDetail,
   ProviderSelectDetail,
   ZdProviderResultsEventMap,
 } from './provider-results.js';
