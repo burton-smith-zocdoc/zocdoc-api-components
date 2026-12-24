@@ -1,17 +1,45 @@
-import { type Plugin } from '@wc-toolkit/cem-generator';
-import ts from 'typescript';
+import {
+  type Checker,
+  type Plugin,
+  type ts as Ast,
+  type TypeScriptApi,
+} from '@wc-toolkit/cem-generator';
+
+/** An object literal key as written, or nothing for a computed one (`[key]`), which can't be stated. */
+function keyText(name: Ast.PropertyName, ts: TypeScriptApi): string | undefined {
+  if (ts.isIdentifier(name) || ts.isNumericLiteral(name)) return name.text;
+  if (ts.isStringLiteral(name)) return `'${name.text}'`;
+  return undefined;
+}
 
 /**
  * A field initializer as a documented default, or nothing when it isn't a value a reader can use.
  *
  * Literals are written as-is. A named constant (`pageSize = DEFAULT_PAGE_SIZE`) is resolved through
  * the checker when its type is a single literal, so the docs say `10` rather than an identifier the
- * reader can't see. Anything computed (`new Date()`, `[]` built from another field) is left out:
- * a default the docs can't state exactly is better unstated than paraphrased.
+ * reader can't see. An object literal (`static hydratable = { provider: 'object' }`) is written on
+ * one line when every key is plain and every value is one of the above, nested objects included.
+ * Anything computed (`new Date()`, `[]` built from another field, a spread, a shorthand property)
+ * is left out: a default the docs can't state exactly is better unstated than paraphrased.
  */
-function defaultText(initializer: ts.Expression, checker: ts.TypeChecker): string | undefined {
+function defaultText(
+  initializer: Ast.Expression,
+  ts: TypeScriptApi,
+  checker: Checker
+): string | undefined {
   if (ts.isStringLiteral(initializer) || ts.isNoSubstitutionTemplateLiteral(initializer)) {
     return `'${initializer.text}'`;
+  }
+  if (ts.isObjectLiteralExpression(initializer)) {
+    const entries: string[] = [];
+    for (const property of initializer.properties) {
+      if (!ts.isPropertyAssignment(property)) return undefined;
+      const key = keyText(property.name, ts);
+      const value = defaultText(property.initializer, ts, checker);
+      if (key === undefined || value === undefined) return undefined;
+      entries.push(`${key}: ${value}`);
+    }
+    return entries.length ? `{ ${entries.join(', ')} }` : '{}';
   }
   if (
     ts.isNumericLiteral(initializer) ||
@@ -23,8 +51,8 @@ function defaultText(initializer: ts.Expression, checker: ts.TypeChecker): strin
   }
   if (ts.isIdentifier(initializer) && initializer.text !== 'undefined') {
     const type = checker.getTypeAtLocation(initializer);
-    if (type.isStringLiteral()) return `'${type.value}'`;
-    if (type.isNumberLiteral()) return String(type.value);
+    if (ts.isStringLiteralType(type)) return `'${type.value}'`;
+    if (ts.isNumberLiteralType(type)) return String(type.value);
   }
   return undefined;
 }
@@ -45,12 +73,13 @@ export function fieldDefaultsPlugin(): Plugin {
   return {
     name: 'zd-field-defaults',
     onFile(context): Record<string, never> {
+      const ts = context.typescript;
       for (const statement of context.sourceFile.statements) {
         if (!ts.isClassDeclaration(statement) || !statement.name) continue;
         const defaults = new Map<string, string>();
         for (const member of statement.members) {
           if (!ts.isPropertyDeclaration(member) || !member.initializer) continue;
-          const text = defaultText(member.initializer, context.checker);
+          const text = defaultText(member.initializer, ts, context.checker);
           if (text !== undefined) defaults.set(member.name.getText(), text);
         }
         if (defaults.size) byClass.set(statement.name.text, defaults);

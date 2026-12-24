@@ -20,7 +20,7 @@ Collapses items that no longer fit into an overflow menu.
 | `menu-position` | `menuPosition` | `'start' \| 'end' \| 'none'` | `'end'` | Location of overflow menu. Default is end. | `CoreOverflow` |
 | `min` | `min` | `number` | `0` | Minimum number of values to always display, even if they overflow the container. | `CoreOverflow` |
 | `overflow-direction` | `overflowDirection` | `'start' \| 'end'` | — | Side to start hiding/adding elements when collapsing/expanding. | `CoreOverflow` |
-| `overflowing` | `overflowing` | `boolean` | — | Whether or not there are overflowing elements. Readonly. | `CoreOverflow` |
+| `overflowing` | `overflowing` | `boolean` | — | Whether or not there are overflowing elements. Readonly. (readonly) | `CoreOverflow` |
 
 ### Events
 

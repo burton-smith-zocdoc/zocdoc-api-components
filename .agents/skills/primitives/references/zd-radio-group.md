@@ -28,8 +28,8 @@ Groups radio buttons for single-selection choices.
 | `readonly` | `readonly` | `unknown` | — | Makes the input readonly. | `CharmFormControlElement` |
 | `required` | `required` | `unknown` | `false` | Makes the input a required field. | `CharmFormControlElement` |
 | `value` | `value` | `unknown` | — | The input's value attribute. | `CharmFormControlElement` |
-| — | `validationMessage` | `string` | — | Gets the current validation message, if one exists. | `CoreRadioGroup` |
-| — | `validity` | `ValidityState` | — | — | `CoreRadioGroup` |
+| — | `validationMessage` | `string` | — | Gets the current validation message, if one exists. (readonly) | `CoreRadioGroup` |
+| — | `validity` | `ValidityState` | — | (readonly) | `CoreRadioGroup` |
 
 ### Events
 

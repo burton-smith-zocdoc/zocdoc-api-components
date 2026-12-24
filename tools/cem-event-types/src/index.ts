@@ -1,5 +1,10 @@
-import { type FileContext, type Plugin } from '@wc-toolkit/cem-generator';
-import ts from 'typescript';
+import {
+  type Checker,
+  type FileContext,
+  type Plugin,
+  type ts as Ast,
+  type TypeScriptApi,
+} from '@wc-toolkit/cem-generator';
 
 /** Typed by `TypedEventTarget<EventMap>` on every component with a map; the methods are inherited. */
 const TYPED_LISTENERS = new Set(['addEventListener', 'removeEventListener']);
@@ -17,7 +22,11 @@ function namedDetail(type: string): string | undefined {
  * with each entry's type kept as source text, so a payload reads as `CustomEvent<BookingCompleteDetail>`
  * rather than the expanded structure the checker would print.
  */
-function readEventMap(node: ts.ClassDeclaration, checker: ts.TypeChecker): EventTypes | undefined {
+function readEventMap(
+  node: Ast.ClassDeclaration,
+  ts: TypeScriptApi,
+  checker: Checker
+): EventTypes | undefined {
   for (const member of node.members) {
     if (!ts.isPropertyDeclaration(member) || member.name.getText() !== 'emit') continue;
     const annotation = member.type;
@@ -26,11 +35,10 @@ function readEventMap(node: ts.ClassDeclaration, checker: ts.TypeChecker): Event
       continue;
     }
     const events: EventTypes = new Map();
-    for (const property of checker
-      .getTypeFromTypeNode(annotation.typeArguments[0])
-      .getProperties()) {
-      const declaration = property.valueDeclaration;
-      if (declaration && ts.isPropertySignature(declaration) && declaration.type) {
+    const map = checker.getTypeFromTypeNode(annotation.typeArguments[0]);
+    for (const property of checker.getPropertiesOfType(map)) {
+      const declaration = property.valueDeclaration?.resolve();
+      if (declaration && ts.isPropertySignatureDeclaration(declaration) && declaration.type) {
         events.set(property.name, declaration.type.getText().replace(/\s+/g, ' '));
       }
     }
@@ -67,10 +75,11 @@ export function eventTypesPlugin(): Plugin {
   return {
     name: 'zd-event-types',
     onFile(context): Record<string, never> {
+      const ts = context.typescript;
       let exported: Set<string> | undefined;
       for (const statement of context.sourceFile.statements) {
         if (!ts.isClassDeclaration(statement) || !statement.name) continue;
-        const events = readEventMap(statement, context.checker);
+        const events = readEventMap(statement, ts, context.checker);
         if (!events) continue;
         exported ??= moduleExports(context);
         for (const [event, type] of events) {

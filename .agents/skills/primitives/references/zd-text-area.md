@@ -12,7 +12,7 @@ A multi-line text field with label and validation support.
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `size` | `'small' \| 'default' \| undefined` | — | The control's density. `small` swaps in the theme's `formControl.small.*` metrics. |
+| `size` | `size` | `'default' \| 'small' \| undefined` | — | The control's density. `small` swaps in the theme's `formControl.small.*` metrics. |
 
 ## Inherited
 

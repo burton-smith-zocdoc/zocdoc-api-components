@@ -12,7 +12,7 @@ A text input field with label and validation support.
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `size` | `'small' \| 'default' \| undefined` | — | The control's density. `small` swaps in the theme's `formControl.small.*` metrics. |
+| `size` | `size` | `'default' \| 'small' \| undefined` | — | The control's density. `small` swaps in the theme's `formControl.small.*` metrics. |
 
 ## Inherited
 
@@ -48,7 +48,7 @@ A text input field with label and validation support.
 | `step` | `step` | `number` | — | The input's step attribute. | `CoreInput` |
 | `title` | `title` | `string` | `''` | Tooltip text for the input. | `CoreInput` |
 | `type` | `type` | `InputTypes` | — | — | `CoreInput` |
-| `value` | `value` | `string` | — | The input's value attribute. | `CharmFormControlElement` |
+| `value` | `value` | `string` | — | Charm reflects `value` to an attribute, which would put whatever a patient types into the page's markup (PHI-001). Redeclared without `reflect`: a `value` attribute in the markup is still read in, but typing never writes one back out. | `CoreInput` |
 | `with-clear` | `withClear` | `boolean` | `false` | Adds a clear button when the input is not empty. | `CoreInput` |
 | — | `validationMessage` | `unknown` | — | Gets the current validation message, if one exists. (readonly) | `CharmFormControlElement` |
 | — | `validity` | `unknown` | — | Gets the validity of the input. (readonly) | `CharmFormControlElement` |

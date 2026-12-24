@@ -12,7 +12,7 @@ A small label or status indicator.
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `variant` | `'info' \| 'success' \| 'warning' \| 'danger' \| 'neutral' \| 'inverse' \| 'caution' \| 'brand' \| undefined` | — | The badge's visual treatment. Omit it to use the base `badge.*` tokens. Note that a variant is styling only - it carries no meaning for assistive technology, so the badge's text has to say what the state is (A11Y-001). |
+| `variant` | `variant` | `'neutral' \| 'inverse' \| 'info' \| 'success' \| 'warning' \| 'danger' \| 'caution' \| 'brand' \| undefined` | — | The badge's visual treatment. Omit it to use the base `badge.*` tokens. Note that a variant is styling only - it carries no meaning for assistive technology, so the badge's text has to say what the state is (A11Y-001). |
 
 ## Inherited
 

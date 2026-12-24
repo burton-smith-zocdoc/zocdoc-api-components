@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { type FileContext, type Plugin } from '@wc-toolkit/cem-generator';
-import ts from 'typescript';
+import { afterAll, describe, expect, it } from 'vitest';
+import { type FileContext, type Plugin, type ProgramContext } from '@wc-toolkit/cem-generator';
+import { createFileContext, type FileContextFixture } from '@wc-toolkit/cem-generator/testing';
 import { fieldDefaultsPlugin } from './index.ts';
 
 type CemPackage = Parameters<NonNullable<Plugin['afterGenerate']>>[0];
@@ -17,24 +17,38 @@ export class ZdThing {
   items = [];
   stamped = new Date();
   documented = true;
+  static shapes = { provider: 'object', 'page-size': PAGE_SIZE, 2: null };
+  nested = { outer: { inner: true } };
+  empty = {};
+  mixed = { at: new Date() };
+  shorthand = { mutable };
+  spread = { ...{ a: 1 } };
 }`;
 
+/** Fixtures started by `fileContext`, shut down once the file's tests finish. */
+const fixtures: FileContextFixture[] = [];
+afterAll(() => {
+  for (const fixture of fixtures) fixture.dispose();
+});
+
+/**
+ * A real checker over a throwaway project on disk, built the way the generator builds its own
+ * program, so the plugin reads source exactly as it does during a run.
+ */
 function fileContext(source: string): FileContext {
-  const options: ts.CompilerOptions = { target: ts.ScriptTarget.ES2022, noLib: true };
-  const host = ts.createCompilerHost(options);
-  host.getSourceFile = (name, version) =>
-    name === '/c.ts' ? ts.createSourceFile(name, source, version, true) : undefined;
-  host.fileExists = (name) => name === '/c.ts';
-  const program = ts.createProgram(['/c.ts'], options, host);
-  const sourceFile = program.getSourceFile('/c.ts');
-  if (!sourceFile) throw new Error('fixture did not compile');
-  return {
-    filePath: '/c.ts',
-    sourceText: source,
-    sourceFile,
-    checker: program.getTypeChecker(),
-    typeParsing: 'public',
-  };
+  const fixture = createFileContext(source, {
+    fileName: 'c.ts',
+    compilerOptions: { noLib: true },
+  });
+  fixtures.push(fixture);
+  return fixture.fileContext;
+}
+
+/** The run context `afterGenerate` receives, over the most recent fixture's program. */
+function programContext(): ProgramContext {
+  const fixture = fixtures.at(-1);
+  if (!fixture) throw new Error('build a fileContext first');
+  return fixture.programContext;
 }
 
 const FIELDS = [
@@ -47,6 +61,12 @@ const FIELDS = [
   'items',
   'stamped',
   'documented',
+  'shapes',
+  'nested',
+  'empty',
+  'mixed',
+  'shorthand',
+  'spread',
 ];
 
 function run(): { members: Record<string, unknown>; attribute: unknown } {
@@ -74,7 +94,7 @@ function run(): { members: Record<string, unknown>; attribute: unknown } {
   } as unknown as CemPackage;
   const plugin = fieldDefaultsPlugin();
   plugin.onFile?.(fileContext(SOURCE));
-  plugin.afterGenerate?.(m);
+  plugin.afterGenerate?.(m, programContext());
   const declaration = m.modules[0].declarations?.[0] as {
     members: { name: string; default?: string }[];
     attributes: { default?: string }[];
@@ -94,6 +114,21 @@ describe('fieldDefaultsPlugin', () => {
       page: '0',
       label: "'Search'",
     });
+  });
+
+  it('documents object literals built from literals on one line', () => {
+    expect(run().members).toMatchObject({
+      shapes: "{ provider: 'object', 'page-size': 10, 2: null }",
+      nested: '{ outer: { inner: true } }',
+      empty: '{}',
+    });
+  });
+
+  it('leaves out an object literal when any property cannot be stated', () => {
+    const { members } = run();
+    expect(members.mixed).toBeUndefined();
+    expect(members.shorthand).toBeUndefined();
+    expect(members.spread).toBeUndefined();
   });
 
   it('leaves out defaults it cannot state exactly', () => {
