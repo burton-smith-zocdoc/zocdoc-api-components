@@ -7,6 +7,7 @@ import type {
 } from '../client/types.js';
 import type {
   McpAvailabilityResult,
+  McpFindCareResult,
   McpProviderAvailability,
   McpProviderLocation,
   McpSearchProvidersResult,
@@ -269,4 +270,19 @@ export function fromAvailabilityResult(result: McpAvailabilityResult): ProviderR
     totalCount: providers.length,
     visitReasonId: text(result.visitReasonId),
   };
+}
+
+/**
+ * A `findCare` turn, or `undefined` for any turn that isn't results — a question, a request for a
+ * ZIP, or a crisis message, none of which is a list of providers.
+ *
+ * The results turn wraps the same `GetAvailabilityResponse` that `searchAppointments` returns, so
+ * this reads it exactly as {@link fromAvailabilityResult} does, keeping the server's
+ * in-network-first order.
+ */
+export function fromFindCareResult(
+  result: McpFindCareResult | null | undefined
+): ProviderResultsData | undefined {
+  if (result?.status !== 'results' || !result.results) return undefined;
+  return fromAvailabilityResult(result.results);
 }

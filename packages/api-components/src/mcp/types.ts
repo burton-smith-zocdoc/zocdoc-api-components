@@ -3,7 +3,7 @@
  *
  * Hand-mirrored from the server's C# models — there is no published `outputSchema` to generate
  * from. Each interface names its source so drift can be checked against it:
- * `zocdoc-mcp-server/src/ZocdocMcpServer.Mcp/Models/{ProviderLocationDto,GetAvailabilityModels,BookingToolResponse}.cs`.
+ * `zocdoc-mcp-server/src/ZocdocMcpServer.Mcp/Models/{ProviderLocationDto,GetAvailabilityModels,FindCareModels,BookingToolResponse}.cs`.
  *
  * **Every field is optional on purpose**, including ones the server marks `required`. These values
  * cross a `postMessage` boundary from a host page, so nothing about their shape is guaranteed at
@@ -91,13 +91,43 @@ export interface McpProviderAvailability {
   additionalProviderLocations?: McpProviderAvailability[] | null;
 }
 
-/** `GetAvailabilityResponse`, the shape `getAppointmentAvailability` and `searchAppointments` share. */
+/**
+ * `GetAvailabilityResponse`, the shape `getAppointmentAvailability`, `searchAppointments` and
+ * `searchProviderByName` share, and the `results` of a `findCare` results turn.
+ */
 export interface McpAvailabilityResult {
   visitReasonId?: string | null;
   availability?: McpProviderAvailability[];
   totalTimeslots?: number;
   summary?: string | null;
   insurancePlanId?: string | null;
+}
+
+/** `FindCareStatus`. Only `results` carries anything this package renders. */
+export const MCP_FIND_CARE_STATUSES = ['question', 'results', 'location_needed', 'crisis'] as const;
+
+export type McpFindCareStatus = (typeof MCP_FIND_CARE_STATUSES)[number];
+
+/**
+ * `FindCareResponse` (`Models/FindCareModels.cs`), one turn of the guided `findCare` conversation.
+ *
+ * Only the fields a results turn needs are mirrored. The triage turns' `question`, `nextCall` and
+ * `message` drive the widget's own triage UI, which no component here renders, so they are left out
+ * rather than typed and never read.
+ */
+export interface McpFindCareResult {
+  status?: string;
+  /** Echo it on the next `findCare` call to stay in the same conversation. */
+  conversationId?: string;
+  /** What the conversation settled on, as server-written text. */
+  searchedFor?: string | null;
+  specialtyId?: string | null;
+  insurancePlanId?: string | null;
+  insuranceCarrierId?: string | null;
+  /** The availability for a results turn; absent on every other turn. In-network providers come first. */
+  results?: McpAvailabilityResult | null;
+  /** The chat's session id, added by the server to object-shaped results; echo it on every call. */
+  mcpSessionId?: string;
 }
 
 /** `BookingCodeCatalog.Outcomes`. */

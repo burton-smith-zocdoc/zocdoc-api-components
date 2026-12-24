@@ -25,6 +25,12 @@ tool result ──► /mcp mapper ──► component properties
 import {
   fromSearchProviders,
   fromAvailabilityResult,
+  fromFindCareResult,
+  findCareSource,
+  windowChangeToolCall,
+  pageChangeToolCall,
+  availabilityRequestToolCall,
+  slotSelectToolCall,
   bookingState,
   prepareBookingArgs,
   confirmBookingArgs,
@@ -53,6 +59,8 @@ function onToolResult(structuredContent) {
 
 `fromSearchProviders` leaves `availability` undefined, because that result has no times. Ask an availability tool for them.
 
+`fromFindCareResult` takes a turn of the guided `findCare` conversation. A results turn wraps the same result `searchAppointments` returns, so it maps the same way and keeps the server's in-network-first order. Every other turn (a question, a request for a ZIP, a crisis message) gives `undefined`. Those turns belong to the widget's own triage UI.
+
 What the mappers do:
 
 - **They drop entries with an unusable id.** Every component keys on `provider_location_id`, and the server's composite `pr_…|lo_…` id is checked against the server's own pattern.
@@ -71,6 +79,36 @@ The server's results are thinner than the public API's. The components fall back
 | `statement`, `languages`, `credentials`, `phone_number` | `zd-provider-profile` renders almost empty. Leave it out of a widget for now.                                                         |
 | `booking_requirements`                                  | Required fields aren't known up front. The server asks for them per attempt, through `needs_input`.                                   |
 | `rating`, `reviewCount`                                 | No wire field holds them, so they're dropped. Read them from the tool result and pass them through `annotations` or the card's slots. |
+
+## Events to tool calls
+
+Each component asks for what it needs with an event. The `…ToolCall` functions turn an event's `detail` into the `{ name, arguments }` to send. They give `undefined` when no tool can answer that event, and the widget should then do nothing.
+
+They all take a context: which tool produced the results on screen, the mapped data, and the session id.
+
+```javascript
+let context = {
+  source: findCareSource(turn), // or { tool: 'searchAppointments', arguments: theArgsYouSent }
+  data: fromFindCareResult(turn),
+  mcpSessionId: turn.mcpSessionId,
+};
+
+results.addEventListener('window-change', (event) => {
+  const call = windowChangeToolCall(event.detail, context);
+  if (call) bridge.callTool(call.name, call.arguments);
+});
+```
+
+| Event                                      | Function                      | Tool call                                                                                                                                                                                        |
+| ------------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `window-change`                            | `windowChangeToolCall`        | `findCare` again in the same conversation, `searchAppointments` again with the new window, or `getAppointmentAvailability` for the providers on screen after `searchProviders`. At most 14 days. |
+| `page-change`                              | `pageChangeToolCall`          | `searchProviders` or `searchAppointments` again at the page's `offset`. `findCare` and `getAppointmentAvailability` don't page, so you get `undefined`.                                          |
+| `availability-request` (standalone picker) | `availabilityRequestToolCall` | `getAppointmentAvailability` for one provider. `undefined` for existing patients, because the tool only answers for new ones. Set `hide-patient-type`.                                           |
+| `slot-select`                              | `slotSelectToolCall`          | The `bookAppointment` prepare call, with the slot's own visit reason. It never confirms.                                                                                                         |
+
+`day-select` needs no tool call: `zd-provider-results` opens that day's times from the availability it already holds.
+
+When the new result arrives, map it and update `context.data` too. A `searchProviders` page carries no times, so follow it with `windowChangeToolCall` for the window on show.
 
 ## Booking
 
@@ -141,5 +179,5 @@ The fixtures behind them are hand-built from the server's models with sandbox na
 
 - **`booked` and practice acceptance.** If `booked` can mean the practice still has to accept, the booking result needs to say so. Until then, `bookingState` treats `booked` as confirmed.
 - **No published schema.** The server publishes no `outputSchema`, so the DTO types in `/mcp` are copied by hand from the server's models. Only a contract test would catch drift.
-- **`findCare`.** Its results-turn payload hasn't been mapped yet.
+- **`findCare` date changes.** Re-calling `findCare` with only `conversationId` and the new dates follows the tool's description, but no running server has confirmed it.
 - **Publishing.** `@zocdoc/api-components` is private and unpublished, so how a widget consumes it isn't settled.

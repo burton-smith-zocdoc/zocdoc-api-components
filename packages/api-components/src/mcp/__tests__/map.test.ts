@@ -5,6 +5,8 @@ import {
   providerLocationLine,
 } from '../../utilities/provider-summary.js';
 import {
+  FIND_CARE_QUESTION,
+  FIND_CARE_RESULTS,
   PHOTO,
   PL_IN_PERSON,
   PL_VIRTUAL,
@@ -15,6 +17,7 @@ import {
 } from '../test/tool-results.js';
 import {
   fromAvailabilityResult,
+  fromFindCareResult,
   fromSearchProviders,
   toAvailability,
   toProviderLocation,
@@ -169,5 +172,26 @@ describe('malformed input', () => {
   it('rejects an id that only looks composite', () => {
     expect(toProviderLocation({ providerLocationId: `${PL_IN_PERSON}\n` })).toBeUndefined();
     expect(toProviderLocation({ providerLocationId: 'pr_a|lo_b|lo_c' })).toBeUndefined();
+  });
+});
+
+describe('fromFindCareResult', () => {
+  it('reads a results turn exactly as the searchAppointments result it wraps', () => {
+    expect(fromFindCareResult(FIND_CARE_RESULTS)).toEqual(
+      fromAvailabilityResult(SEARCH_APPOINTMENTS)
+    );
+  });
+
+  it('keeps the server order, in-network first', () => {
+    expect(
+      fromFindCareResult(FIND_CARE_RESULTS)?.providers.map((p) => p.provider_location_id)
+    ).toEqual([PL_IN_PERSON, PL_VIRTUAL]);
+  });
+
+  it('gives nothing for a turn that is not results', () => {
+    expect(fromFindCareResult(FIND_CARE_QUESTION)).toBeUndefined();
+    expect(fromFindCareResult({ status: 'results', results: null })).toBeUndefined();
+    expect(fromFindCareResult({ status: 'crisis', results: SEARCH_APPOINTMENTS })).toBeUndefined();
+    expect(fromFindCareResult(undefined)).toBeUndefined();
   });
 });

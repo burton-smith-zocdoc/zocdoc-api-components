@@ -1,6 +1,6 @@
 # API Components in Zocdoc MCP Apps widgets: integration readiness
 
-**Status:** assessment and plan only. Nothing here is implemented.
+**Status:** Phase 1 is implemented in `packages/api-components/src/mcp/`. Phases 0, 2, 3 and 4 are not started.
 **Date:** 2026-11-13
 **Scope:** how `@zocdoc/api-components` could power the widgets that `zocdoc-mcp-server` serves to MCP Apps hosts.
 
@@ -141,9 +141,8 @@ Mapping notes:
 - **Photos.** `providerPhotoUrl()` adds `https:` to protocol-relative URLs (`src/utilities/provider-summary.ts`). The photo CDN host must be listed in the server's `resourceDomains`.
 - **Paging.** `total-count` needs the tool's `totalCount`. Paging must become a tool call, because results are never fetched in the widget.
 - **No published schema.** `McpProtocol.cs` emits no `outputSchema`, and the zmf types are hand-mirrored from server DTOs. A contract test is the only drift guard (see §9).
-- **Not verified:**
-  - the `findCare` `results` turn payload, beyond `SearchPayload` in `zmf src/types/findCare.ts`;
-  - any tool result captured from a running server. The Phase 1 fixtures are hand-built from the C# models.
+- **`findCare`.** Read from `FindCareModels.cs` on the server's `main`: a results turn's `results` is the `searchAppointments` `GetAvailabilityResponse`, unwrapped. zmf's `src/types/findCare.ts` has `turnNumber` and `searchedNear`, which `main` doesn't define. They may come from a branch.
+- **Not verified:** any tool result captured from a running server. The Phase 1 fixtures are hand-built from the C# models.
 
 ### Field coverage (Phase 1, measured)
 
@@ -287,7 +286,7 @@ Dropped deliberately, because they have no wire field: `rating`, `reviewCount`, 
 
 ### Phase 1: contract and adapter (API Components repo plus fixtures)
 
-**Status: implemented (uncommitted) in `packages/api-components/src/mcp/`.**
+**Status: implemented in `packages/api-components/src/mcp/`.**
 
 - **`@zocdoc/api-components/mcp`** subpath (`package.json` `exports`). It:
   - converts tool-result DTOs to wire types (`fromSearchProviders`, `fromAvailabilityResult`, `toProviderLocation`, `toAvailability`; `map.ts`);
@@ -295,10 +294,18 @@ Dropped deliberately, because they have no wire field: `rating`, `reviewCount`, 
   - builds `bookAppointment` arguments (`prepareBookingArgs`, `confirmBookingArgs`) and an ids-only `updateModelContext` payload (`bookingModelContext`);
   - does **not** call fetch or `configureZocdoc`, and imports no component.
 - DTO types are hand-mirrored, with every field optional (`types.ts`). `McpBookingResult` deliberately has no `patient` field.
-- Synthetic fixtures for `searchProviders`, `searchAppointments`, an unchecked `searchProviderByName` entry, and every `bookAppointment` outcome (`mcp/test/tool-results.ts`, excluded from the build). Sandbox-style names and ids only (PHI-002).
-- 40 unit tests in the `client` Vitest project (`mcp/__tests__/`).
+- Maps a `findCare` turn (`fromFindCareResult`; `map.ts`). Its results turn wraps the same `GetAvailabilityResponse` as `searchAppointments` (`FindCareHandler.cs`, `FindCareModels.cs`); every other turn gives `undefined`.
+- Maps component events to typed `tools/call` descriptors (`tool-calls.ts`). Argument names and limits come from the server handlers' advertised input schemas:
+  - `window-change` goes to `findCare` (same `conversationId`, new `startDate`/`numDays`), to `searchAppointments`, or to `getAppointmentAvailability` (at most 20 ids) after `searchProviders`. `numDays` is capped at 14.
+  - `page-change` goes to `searchProviders`/`searchAppointments` with `offset = page × limit`. `findCare` doesn't page.
+  - A standalone picker's `availability-request` goes to `getAppointmentAvailability`, for new patients only, because the tool always assumes a new patient.
+  - `slot-select` goes to the `bookAppointment` prepare call, with the slot's own visit reason.
+- Synthetic fixtures for `searchProviders`, `searchAppointments`, an unchecked `searchProviderByName` entry, a `findCare` results turn and question turn, and every `bookAppointment` outcome (`mcp/test/tool-results.ts`, excluded from the build). Sandbox-style names and ids only (PHI-002).
+- 63 unit tests in the `client` Vitest project (`mcp/__tests__/`).
 - Field-coverage report: §5.
-- **Not done yet:** a `findCare` results-turn fixture (its payload wasn't read), and a typed event → tool-call map. That map depends on the Phase 2 component events.
+- **Left for later:**
+  - `performingProvider` on a timeslot isn't mapped, so `slotSelectToolCall` never sends `performingProviderId`.
+  - `findCare` date changes follow the tool's description but haven't been run against a server.
 
 ### Phase 2: library changes that unlock a booking flow
 

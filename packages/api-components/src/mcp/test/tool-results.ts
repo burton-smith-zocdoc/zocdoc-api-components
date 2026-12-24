@@ -1,6 +1,7 @@
 import type {
   McpAvailabilityResult,
   McpBookingResult,
+  McpFindCareResult,
   McpSearchProvidersResult,
 } from '../types.js';
 
@@ -113,6 +114,30 @@ export const UNCHECKED_AVAILABILITY: McpAvailabilityResult = {
       providerName: 'Ada Testerson, MD',
     },
   ],
+};
+
+/** A `findCare` conversation id — the server's `^[0-9a-fA-F-]{36}(-[0-9a-fA-F])?$` shape, invented. */
+export const CONVERSATION_ID = '00000000-0000-4000-8000-000000000000-0';
+
+/**
+ * `findCare` results turn — `FindCareResponse` wrapping the `GetAvailabilityResponse` that
+ * `searchAppointments` returns. The server puts in-network providers first.
+ */
+export const FIND_CARE_RESULTS: McpFindCareResult = {
+  status: 'results',
+  conversationId: CONVERSATION_ID,
+  searchedFor: 'Primary Care Physician',
+  specialtyId: 'sp_sandbox-specialty',
+  insurancePlanId: null,
+  results: SEARCH_APPOINTMENTS,
+  mcpSessionId: 'mcp_sandbox-session',
+};
+
+/** `findCare` question turn. Nothing in it is a list of providers. */
+export const FIND_CARE_QUESTION: McpFindCareResult = {
+  status: 'question',
+  conversationId: CONVERSATION_ID,
+  mcpSessionId: 'mcp_sandbox-session',
 };
 
 const SUMMARY = {
