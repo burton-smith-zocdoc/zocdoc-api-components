@@ -1,9 +1,12 @@
-import { type Plugin, type TypeScriptApi } from '@wc-toolkit/cem-generator';
-import type { Expression, PropertyName } from 'tsrs/ast';
-import { type Checker, isNumberLiteralType, isStringLiteralType } from 'tsrs/sync';
+import {
+  type Checker,
+  type Plugin,
+  type ts as Ast,
+  type TypeScriptApi,
+} from '@wc-toolkit/cem-generator';
 
 /** An object literal key as written, or nothing for a computed one (`[key]`), which can't be stated. */
-function keyText(name: PropertyName, ts: TypeScriptApi): string | undefined {
+function keyText(name: Ast.PropertyName, ts: TypeScriptApi): string | undefined {
   if (ts.isIdentifier(name) || ts.isNumericLiteral(name)) return name.text;
   if (ts.isStringLiteral(name)) return `'${name.text}'`;
   return undefined;
@@ -20,7 +23,7 @@ function keyText(name: PropertyName, ts: TypeScriptApi): string | undefined {
  * is left out: a default the docs can't state exactly is better unstated than paraphrased.
  */
 function defaultText(
-  initializer: Expression,
+  initializer: Ast.Expression,
   ts: TypeScriptApi,
   checker: Checker
 ): string | undefined {
@@ -48,8 +51,8 @@ function defaultText(
   }
   if (ts.isIdentifier(initializer) && initializer.text !== 'undefined') {
     const type = checker.getTypeAtLocation(initializer);
-    if (isStringLiteralType(type)) return `'${type.value}'`;
-    if (isNumberLiteralType(type)) return String(type.value);
+    if (ts.isStringLiteralType(type)) return `'${type.value}'`;
+    if (ts.isNumberLiteralType(type)) return String(type.value);
   }
   return undefined;
 }

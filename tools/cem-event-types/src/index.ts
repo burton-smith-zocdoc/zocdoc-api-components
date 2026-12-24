@@ -1,6 +1,10 @@
-import { type FileContext, type Plugin, type TypeScriptApi } from '@wc-toolkit/cem-generator';
-import type { ClassDeclaration } from 'tsrs/ast';
-import type { Checker } from 'tsrs/sync';
+import {
+  type Checker,
+  type FileContext,
+  type Plugin,
+  type ts as Ast,
+  type TypeScriptApi,
+} from '@wc-toolkit/cem-generator';
 
 /** Typed by `TypedEventTarget<EventMap>` on every component with a map; the methods are inherited. */
 const TYPED_LISTENERS = new Set(['addEventListener', 'removeEventListener']);
@@ -19,7 +23,7 @@ function namedDetail(type: string): string | undefined {
  * rather than the expanded structure the checker would print.
  */
 function readEventMap(
-  node: ClassDeclaration,
+  node: Ast.ClassDeclaration,
   ts: TypeScriptApi,
   checker: Checker
 ): EventTypes | undefined {

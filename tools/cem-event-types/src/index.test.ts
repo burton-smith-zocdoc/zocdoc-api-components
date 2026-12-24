@@ -1,16 +1,6 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import {
-  createProgramFromTsConfig,
-  type FileContext,
-  type Plugin,
-  type ProgramContext,
-  type ProgramResult,
-} from '@wc-toolkit/cem-generator';
-import * as ast from 'tsrs/ast';
-import * as is from 'tsrs/ast/is';
+import { type FileContext, type Plugin, type ProgramContext } from '@wc-toolkit/cem-generator';
+import { createFileContext, type FileContextFixture } from '@wc-toolkit/cem-generator/testing';
 import { eventTypesPlugin } from './index.ts';
 
 type CemPackage = Parameters<NonNullable<Plugin['afterGenerate']>>[0];
@@ -18,10 +8,10 @@ type CemPackage = Parameters<NonNullable<Plugin['afterGenerate']>>[0];
 const SHARED = `export interface ErrorDetail { error: unknown }
 export interface TypedEmit<M> { (name: keyof M): void }`;
 
-/** Compiler servers started by `fileContext`, shut down once the file's tests finish. */
-const programs: ProgramResult[] = [];
+/** Fixtures started by `fileContext`, shut down once the file's tests finish. */
+const fixtures: FileContextFixture[] = [];
 afterAll(() => {
-  for (const program of programs) program.dispose();
+  for (const fixture of fixtures) fixture.dispose();
 });
 
 /**
@@ -29,32 +19,20 @@ afterAll(() => {
  * program, so the plugin reads source exactly as it does during a run.
  */
 function fileContext(source: string): FileContext {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cem-event-types-'));
-  const files: Record<string, string> = { 'c.ts': source, 'events.ts': SHARED };
-  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, name), text);
-  fs.writeFileSync(
-    path.join(dir, 'tsconfig.json'),
-    JSON.stringify({ compilerOptions: { target: 'es2022', noLib: true }, files: ['c.ts'] })
-  );
-  const program = createProgramFromTsConfig(path.join(dir, 'tsconfig.json'));
-  programs.push(program);
-  const sourceFile = program.sourceFiles.find((file) => file.fileName.endsWith('/c.ts'));
-  if (!sourceFile) throw new Error('fixture did not compile');
-  return {
-    filePath: sourceFile.fileName,
-    sourceText: source,
-    sourceFile,
-    checker: program.checker,
-    typescript: { ...ast, ...is },
-    typeParsing: 'public',
-  };
+  const fixture = createFileContext(source, {
+    fileName: 'c.ts',
+    files: { 'events.ts': SHARED },
+    compilerOptions: { noLib: true },
+  });
+  fixtures.push(fixture);
+  return fixture.fileContext;
 }
 
 /** The run context `afterGenerate` receives, over the most recent fixture's program. */
 function programContext(): ProgramContext {
-  const program = programs.at(-1);
-  if (!program) throw new Error('build a fileContext first');
-  return { typescript: { ...ast, ...is }, program: program.program, checker: program.checker };
+  const fixture = fixtures.at(-1);
+  if (!fixture) throw new Error('build a fileContext first');
+  return fixture.programContext;
 }
 
 const COMPONENT = `import type { ErrorDetail, TypedEmit } from './events';

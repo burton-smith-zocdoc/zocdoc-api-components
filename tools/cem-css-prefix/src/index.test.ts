@@ -1,15 +1,6 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import {
-  createProgramFromTsConfig,
-  type Plugin,
-  type ProgramContext,
-  type ProgramResult,
-} from '@wc-toolkit/cem-generator';
-import * as ast from 'tsrs/ast';
-import * as is from 'tsrs/ast/is';
+import { type Plugin, type ProgramContext } from '@wc-toolkit/cem-generator';
+import { createFileContext, type FileContextFixture } from '@wc-toolkit/cem-generator/testing';
 import { cssPrefixPlugin } from './index.ts';
 
 // The manifest shape afterGenerate receives, derived from the Plugin interface so this
@@ -19,19 +10,13 @@ type CemPackage = Parameters<NonNullable<Plugin['afterGenerate']>>[0];
 
 // The plugin only reads the manifest, but `afterGenerate` is handed the run's program context,
 // so the tests pass a real one, over an empty project.
-let program: ProgramResult;
+let fixture: FileContextFixture;
 let context: ProgramContext;
 beforeAll(() => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cem-css-prefix-'));
-  fs.writeFileSync(path.join(dir, 'c.ts'), 'export {};');
-  fs.writeFileSync(
-    path.join(dir, 'tsconfig.json'),
-    JSON.stringify({ compilerOptions: { noLib: true }, files: ['c.ts'] })
-  );
-  program = createProgramFromTsConfig(path.join(dir, 'tsconfig.json'));
-  context = { typescript: { ...ast, ...is }, program: program.program, checker: program.checker };
+  fixture = createFileContext('export {};', { compilerOptions: { noLib: true } });
+  context = fixture.programContext;
 });
-afterAll(() => program.dispose());
+afterAll(() => fixture.dispose());
 
 // Build a minimal CemPackage the afterGenerate hook can mutate. `null` cssProperties
 // on the second declaration reproduces the probe's observed emitted shape.
